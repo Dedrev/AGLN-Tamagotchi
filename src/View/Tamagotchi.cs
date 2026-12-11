@@ -1,6 +1,9 @@
 using Terminal.Gui.Views;
 using Terminal.Gui.ViewBase;
 
+using AGLN_Tamagotchi.Tools;
+using AGLN_Tamagotchi.Views.Components;
+
 namespace AGLN_Tamagotchi.Views;
 
 public class TamagotchiView
@@ -17,41 +20,48 @@ public class TamagotchiView
             Height = Dim.Fill()
         };
 
-        Label nameLabel = new()
-        {
-            Text = "Your name:",
-            X = 2,
-            Y = 2
-        };
+        View textBox = Components.Components.textBox(window);
 
-        TextField nameInput = new()
-        {
-            X = Pos.Right(nameLabel) + 1,
-            Y = Pos.Top(nameLabel),
-            Width = Dim.Fill(2)
-        };
+        string ascii = AsciiTools.getAscii("Dev", "CoolestGuy.txt");
 
-        Label statusLabel = new()
+        Label Tamagotchi = new()
         {
-            Text = "Enter your name and press Greet.",
-            X = 2,
-            Y = Pos.Bottom(nameLabel) + 2
-        };
-
-        Button greetButton = new()
-        {
-            Text = "Greet",
+            Text = ascii,
             X = Pos.Center(),
-            Y = Pos.Bottom(statusLabel),
+            Y = Pos.Center(),
+            Height = Dim.Auto(),
+            Width = Dim.Auto()
         };
 
-        greetButton.Accepted += (_, _) =>
-        {
-            string name = string.IsNullOrWhiteSpace(nameInput.Text) ? "developer" : nameInput.Text;
-            statusLabel.Text = $"Hello, {name}!";
-        };
+        // TextField nameInput = new()
+        // {
+        //     X = Pos.Right(nameLabel) + 1,
+        //     Y = Pos.Top(nameLabel),
+        //     Width = Dim.Fill(2)
+        // };
 
-        window.Add(nameLabel, nameInput, statusLabel, greetButton);
+        // Label statusLabel = new()
+        // {
+        //     Text = "Enter your name and press Greet.",
+        //     X = 2,
+        //     Y = Pos.Bottom(nameLabel) + 2
+        // };
+        //
+        // Button greetButton = new()
+        // {
+        //     Text = "Greet",
+        //     X = Pos.Center(),
+        //     Y = Pos.Bottom(statusLabel),
+        // };
+        //
+        // greetButton.Accepted += (_, _) =>
+        // {
+        //     string name = string.IsNullOrWhiteSpace(nameInput.Text) ? "developer" : nameInput.Text;
+        //     statusLabel.Text = $"Hello, {name}!";
+        // };
+
+        // window.Add(nameLabel, nameInput, statusLabel, greetButton);
+        window.Add(Tamagotchi, textBox);
         return window;
     }
 }
