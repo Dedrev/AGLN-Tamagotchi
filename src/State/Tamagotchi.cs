@@ -33,3 +33,31 @@ public enum ElementType
     Steel,
     Fairy,
 }
+
+public enum SpecialTraits
+{
+    Narr,
+    Magier,
+    GrosseMutter,
+    Mutter,
+    Vater,
+    Schamane,
+    Verbindung,
+    Wagen,
+    Ueberfluss,
+    Eremit,
+    Zeit,
+    Schaffenskraft,
+    Opfer,
+    Tod,
+    Quelle,
+    Deamon,
+    Menhir,
+    Stern,
+    Mond,
+    Sonne,
+    Beute,
+    Welt,
+}
+
+
