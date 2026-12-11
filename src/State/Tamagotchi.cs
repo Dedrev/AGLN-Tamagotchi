@@ -1,0 +1,35 @@
+[Flags]
+public enum PassiveDamage
+{
+    None = 0,
+    Burning = 1,
+    Poisonen = 1 << 2,
+    Frozen = 1 << 3,
+    Bleeding = 1 << 4,
+    Malnourisht = 1 << 5,
+    Confused = 1 << 6,
+    Horny = 1 << 7,
+    High = 1 << 8,
+}
+
+public enum ElementType
+{
+    Normal,
+    Fire,
+    Water,
+    Electric,
+    Grass,
+    Ice,
+    Fighting,
+    Poison,
+    Ground,
+    Flying,
+    Psychic,
+    Bug,
+    Rock,
+    Ghost,
+    Dragon,
+    Dark,
+    Steel,
+    Fairy,
+}
