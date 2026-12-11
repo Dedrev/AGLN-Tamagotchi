@@ -3,74 +3,43 @@ using Terminal.Gui.App;
 using Terminal.Gui.ViewBase;
 using Terminal.Gui.Views;
 
-internal class Program : TestView
+using AGLN_Tamagotchi.Data;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+
+internal class Program
 {
     private static void Main(string[] args)
     {
+        using AppDbContext db = initDatabase();
         using IApplication app = Application.Create();
         app.Init();
+    }
 
-        using TestView window = new()
+    // Migrates Migrations and Creates DatabaseConnection Handler
+    private static AppDbContext initDatabase()
+    {
+        var dataDir = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "AGLN-Tamagotchi"
+        );
+        Directory.CreateDirectory(dataDir);
+
+        var connectionString = new SqliteConnectionStringBuilder
         {
-            Title = "Greeting App (Esc to quit)",
-            X = 0,
-            Y = 0,
-            Width = Dim.Fill(),
-            Height = Dim.Fill()
-        };
+            DataSource = Path.Combine(dataDir, "tamagotchi.db")
+        }.ToString();
 
-        window.render();
+        var options = new DbContextOptionsBuilder<AppDbContext>()
+            .UseSqlite(connectionString)
+            .Options;
 
-        app.Run(window);
+        AppDbContext db = new AppDbContext(options);
+        db.Database.Migrate();
+
+        return db;
     }
 }
 
 
-public class TestView : Window
-{
-    public void render()
-    {
-        Label nameLabel = new()
-        {
-            Text = "Your name:",
-            X = 2,
-            Y = 2
-        };
 
-        TextField nameInput = new()
-        {
-            X = Pos.Right(nameLabel) + 1,
-            Y = Pos.Top(nameLabel),
-            Width = Dim.Fill(2)
-        };
-
-        Label statusLabel = new()
-        {
-            Text = "Enter your name and press Greet.",
-            X = 2,
-            Y = Pos.Bottom(nameLabel) + 2
-        };
-
-        Button greetButton = new()
-        {
-            Text = "Greet",
-            X = Pos.Center(),
-            Y = Pos.Bottom(statusLabel) + 2
-        };
-
-        greetButton.Accepted += (_, _) =>
-        {
-            string name = string.IsNullOrWhiteSpace(nameInput.Text) ? "developer" : nameInput.Text;
-            statusLabel.Text = $"Hello, {name}!";
-        };
-
-
-        this.Add(nameLabel, nameInput, statusLabel, this.greetButton());
-    }
-
-    private Button greetButton()
-    {
-
-        return greetButton;
-    }
-}
