@@ -4,6 +4,7 @@ using Terminal.Gui.ViewBase;
 using Terminal.Gui.Views;
 
 using AGLN_Tamagotchi.Data;
+using AGLN_Tamagotchi.Views;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,6 +15,10 @@ internal class Program
         using AppDbContext db = initDatabase();
         using IApplication app = Application.Create();
         app.Init();
+
+        Window window = TamagotchiView.render();
+
+        app.Run(window);
     }
 
     // Migrates Migrations and Creates DatabaseConnection Handler
