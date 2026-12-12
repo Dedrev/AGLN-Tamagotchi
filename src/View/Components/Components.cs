@@ -4,7 +4,7 @@ using Terminal.Gui.Drawing;
 
 namespace AGLN_Tamagotchi.Views.Components;
 
-public class Components
+public class Boxes
 {
     public static View textBox(Window window)
     {
@@ -14,7 +14,7 @@ public class Components
             Y = Pos.AnchorEnd(),
             Width = window.Width,
             Height = 20,
-            CanFocus = false
+            CanFocus = true,
         };
 
         view.Border.LineStyle = LineStyle.Double;

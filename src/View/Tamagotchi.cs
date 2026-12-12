@@ -20,13 +20,10 @@ public class TamagotchiView
             Height = Dim.Fill()
         };
 
-        View textBox = Components.Components.textBox(window);
+        View textBox = Boxes.textBox(window);
 
-        string ascii = AsciiTools.getAscii("Dev", "CoolestGuy.txt");
-
-        Label Tamagotchi = new()
+        Ascii ascii = new("Dev", "CoolestGuy.txt")
         {
-            Text = ascii,
             X = Pos.Center(),
             Y = Pos.Center(),
             Height = Dim.Auto(),
@@ -61,7 +58,7 @@ public class TamagotchiView
         // };
 
         // window.Add(nameLabel, nameInput, statusLabel, greetButton);
-        window.Add(Tamagotchi, textBox);
+        window.Add(ascii, textBox);
         return window;
     }
 }
