@@ -32,5 +32,29 @@ public class Boxes
 
         return view;
     }
+
+    public static View SelectBox(Window window, Button[] buttons, int margin = 2)
+    {
+        View view = new()
+        {
+            X = Pos.Left(window),
+            Y = Pos.Center(),
+            Width = Dim.Auto() + margin,
+            Height = Dim.Auto(),
+            CanFocus = false
+        };
+
+        view.Border.LineStyle = LineStyle.Double;
+        view.Border.Thickness = new Thickness(2);
+
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            buttons[i].Y = i + i * 2;
+            buttons[i].X = margin;
+            view.Add(buttons[i]);
+        }
+
+        return view;
+    }
 }
 

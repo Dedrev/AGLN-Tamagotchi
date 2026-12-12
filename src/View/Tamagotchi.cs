@@ -10,7 +10,6 @@ public class TamagotchiView
 {
     public static Window render()
     {
-
         Window window = new()
         {
             Title = "Greeting App (Esc to quit)",
@@ -18,6 +17,16 @@ public class TamagotchiView
             Y = 0,
             Width = Dim.Fill(),
             Height = Dim.Fill()
+        };
+
+        Button test = new()
+        {
+            Title = "TestButton",
+            X = Pos.Center(),
+            Y = 0,
+            Width = Dim.Auto(),
+            Height = Dim.Auto(),
+
         };
 
         View textBox = Boxes.textBox(window);
@@ -29,6 +38,10 @@ public class TamagotchiView
             Height = Dim.Auto(),
             Width = Dim.Auto()
         };
+
+        Button[] buttons = { test };
+
+        View selectBox = Boxes.SelectBox(window, buttons);
 
         // TextField nameInput = new()
         // {
@@ -58,7 +71,7 @@ public class TamagotchiView
         // };
 
         // window.Add(nameLabel, nameInput, statusLabel, greetButton);
-        window.Add(ascii, textBox);
+        window.Add(ascii, textBox, selectBox);
         return window;
     }
 }

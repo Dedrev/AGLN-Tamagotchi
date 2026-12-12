@@ -1,10 +1,10 @@
 namespace AGLN_Tamagotchi.State;
 
 [Flags]
-public enum PassiveDamage
+public enum PassiveEffect
 {
     None = 0,
-    Burning = 1,
+    Burning = 0b1,
     Poisonen = 1 << 2,
     Frozen = 1 << 3,
     Bleeding = 1 << 4,
@@ -36,6 +36,14 @@ public enum ElementType
     Fairy,
 }
 
+public enum AttackSuccess
+{
+    Hit,
+    Critical,
+    SelfHurting,
+    Missed,
+}
+
 public enum SpecialTraits
 {
     Narr,
@@ -61,5 +69,3 @@ public enum SpecialTraits
     Beute,
     Welt,
 }
-
-

@@ -12,13 +12,20 @@ internal class Program
 {
     private static void Main(string[] args)
     {
-        using AppDbContext db = initDatabase();
-        using IApplication app = Application.Create();
-        app.Init();
+        try
+        {
+            using AppDbContext db = initDatabase();
+            using IApplication app = Application.Create();
+            app.Init();
 
-        Window window = TamagotchiView.render();
+            Window window = TamagotchiView.render();
 
-        app.Run(window);
+            app.Run(window);
+        }
+        catch (Exception ex)
+        {
+            File.AppendAllText("game.log", $"[MainCatch] {ex}\n\n");
+        }
     }
 
     // Migrates Migrations and Creates DatabaseConnection Handler

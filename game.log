@@ -1,0 +1,5 @@
+[MainCatch] System.IndexOutOfRangeException: Index was outside the bounds of the array.
+   at AGLN_Tamagotchi.Views.Components.Boxes.SelectBox(Window window, Button[] buttons, Int32 margin) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Components/Components.cs:line 52
+   at AGLN_Tamagotchi.Views.TamagotchiView.render() in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Tamagotchi.cs:line 44
+   at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 21
+
