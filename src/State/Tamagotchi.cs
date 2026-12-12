@@ -1,3 +1,5 @@
+namespace AGLN_Tamagotchi.State;
+
 [Flags]
 public enum PassiveDamage
 {
