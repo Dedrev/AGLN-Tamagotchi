@@ -69,3 +69,10 @@ public enum SpecialTraits
     Beute,
     Welt,
 }
+
+public enum ItemType
+{
+    consumable = 0,
+    accessory = 0b1,
+    fightConsumable = 1 << 2,
+}

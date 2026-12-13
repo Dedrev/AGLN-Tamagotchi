@@ -19,17 +19,11 @@ public class TamagotchiView
             Height = Dim.Fill()
         };
 
-        Button test = new()
-        {
-            Title = "TestButton",
-            X = Pos.Center(),
-            Y = 0,
-            Width = Dim.Auto(),
-            Height = Dim.Auto(),
 
-        };
 
-        View textBox = Boxes.textBox(window);
+        View textBox = Boxes.TextBox(window);
+
+        View selectBox = drawMainMenue(window);
 
         Ascii ascii = new("Dev", "CoolestGuy.txt")
         {
@@ -38,10 +32,6 @@ public class TamagotchiView
             Height = Dim.Auto(),
             Width = Dim.Auto()
         };
-
-        Button[] buttons = { test };
-
-        View selectBox = Boxes.SelectBox(window, buttons);
 
         // TextField nameInput = new()
         // {
@@ -73,5 +63,42 @@ public class TamagotchiView
         // window.Add(nameLabel, nameInput, statusLabel, greetButton);
         window.Add(ascii, textBox, selectBox);
         return window;
+    }
+
+    public static View drawInventory(Window window)
+    {
+
+    }
+
+    public static View drawMainMenue(Window window)
+    {
+        Button Play = new()
+        {
+            Title = "Fuettern",
+            X = Pos.Center(),
+            Y = Pos.Center(),
+            Height = Dim.Auto(),
+            Width = Dim.Auto()
+        };
+        Button Inventory = new()
+        {
+            Title = "Inventar",
+            X = Pos.Center(),
+            Y = Pos.Center(),
+            Height = Dim.Auto(),
+            Width = Dim.Auto()
+        };
+        Button Sleep = new()
+        {
+            Title = "Fuettern",
+            X = Pos.Center(),
+            Y = Pos.Center(),
+            Height = Dim.Auto(),
+            Width = Dim.Auto()
+        };
+
+        Button[] buttons = { Play, Inventory, Sleep };
+
+        return Boxes.SelectBox(window, buttons);
     }
 }

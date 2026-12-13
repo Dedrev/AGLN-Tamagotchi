@@ -9,6 +9,9 @@ public class Tamagotchi
     string? name;
     float hunger;
     float health;
+    float drunkness;
+
+    uint level;
 
     // BattleStats
     float luck;
