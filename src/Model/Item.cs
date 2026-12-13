@@ -10,7 +10,7 @@ public class Item
     public uint cooldown;
     public uint buffTime;
 
-    public void useItem()
+    public virtual void useItem(Player player)
     { }
 }
 
@@ -20,8 +20,14 @@ public class Pizza : Item
     public Pizza()
     {
         this.name = "Pizza";
-        this.itemType = ItemType.consumable;
+        this.itemType = ItemType.Consumable;
         this.cooldown = 0;
+    }
+
+    override
+    public void useItem(Player player)
+    {
+        player.tamagotchi.hunger += 30;
     }
 
 }
@@ -31,7 +37,7 @@ public class Crack : Item
     public Crack()
     {
         this.name = "Crack";
-        this.itemType = ItemType.consumable | ItemType.fightConsumable;
+        this.itemType = ItemType.FightConsumable;
         this.cooldown = 3;
     }
 }

@@ -23,10 +23,14 @@ public class TamagotchiView
 
         Player player = new()
         {
-            items = new List<Item> { new Pizza(), new Crack() }
+            items = new List<Item> { new Pizza(), new Crack() },
+            tamagotchi = new Model.Tamagotchi()
+            {
+                name = "PunPun",
+            },
         };
 
-
+        View stats = drawStats(window, player);
 
         View textBox = Boxes.TextBox(window);
 
@@ -68,8 +72,13 @@ public class TamagotchiView
         // };
 
         // window.Add(nameLabel, nameInput, statusLabel, greetButton);
-        window.Add(ascii, textBox, selectBox);
+        window.Add(ascii, textBox, selectBox, stats);
         return window;
+    }
+
+    public static View drawStats(Window window, Player player)
+    {
+        return Boxes.Stats(window, player);
     }
 
     public static View drawInventory(Window window, Player player)
@@ -77,22 +86,46 @@ public class TamagotchiView
         List<Button> buttons = new();
         foreach (Item item in player.items!)
         {
-
-            buttons.Add(new()
+            Button button = new()
             {
-                Title = item.name ?? "Void",
+                Title = item.name + $" ({item.itemType.ToString()})" ?? "Void",
                 X = Pos.Center(),
                 Y = Pos.Center(),
                 Height = Dim.Auto(),
                 Width = Dim.Auto()
-            });
+            };
+
+            button.Accepted += (_, _) =>
+            {
+                item.useItem(player);
+                window.Add(new Label
+                {
+                    Title = player.tamagotchi!.hunger.ToString(),
+                    X = 0,
+                    Y = Pos.Center(),
+                    Height = Dim.Auto(),
+                    Width = Dim.Auto()
+                });
+            };
+            buttons.Add(button);
         }
-        return Boxes.Inventory(window, buttons.ToArray());
+        View Inventory = Boxes.Inventory(window, buttons.ToArray());
+
+        return Inventory;
     }
 
     public static View drawMainMenue(Window window, Player player)
     {
         Button playButton = new()
+        {
+            Title = "Keampfen",
+            X = Pos.Center(),
+            Y = Pos.Center(),
+            Height = Dim.Auto(),
+            Width = Dim.Auto()
+        };
+
+        Button feedButton = new()
         {
             Title = "Fuettern",
             X = Pos.Center(),
@@ -115,14 +148,14 @@ public class TamagotchiView
         };
         Button sleepButton = new()
         {
-            Title = "Fuettern",
+            Title = "Schlafen",
             X = Pos.Center(),
             Y = Pos.Center(),
             Height = Dim.Auto(),
             Width = Dim.Auto()
         };
 
-        Button[] buttons = { playButton, inventoryButton, sleepButton };
+        Button[] buttons = { feedButton, inventoryButton, sleepButton };
 
         return Boxes.SelectBox(window, buttons);
     }

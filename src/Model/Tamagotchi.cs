@@ -6,28 +6,28 @@ namespace AGLN_Tamagotchi.Model;
 
 public class Tamagotchi
 {
-    string? name;
-    float hunger;
-    float health;
-    float drunkness;
+    public string? name;
+    public float hunger = 0;
+    public float health = 100;
+    public float drunkness = 0;
 
-    uint level;
+    public uint level = 1;
 
     // BattleStats
-    float luck;
-    float strength;
-    float speed;
-    float defense;
-    float elementalDefense;
+    float luck = 1;
+    float strength = 1;
+    float speed = 1;
+    float defense = 1;
+    float elementalDefense = 1;
 
     // Emotional tendencies
-    float happines;
-    float sadness;
-    float bridfull;
-    float slothfull;
+    float happines = 1;
+    float sadness = 1;
+    float bridfull = 1;
+    float slothfull = 1;
 
-    bool unconscouis;
-    bool dead;
+    bool unconscouis = false;
+    bool dead = false;
 
     Attack[] attacks = new Attack[4];
 
