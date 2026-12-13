@@ -5,5 +5,6 @@ namespace AGLN_Tamagotchi.Model;
 
 public class Player
 {
-    List<Item>? item;
+    public List<Item>? items;
+    public Tamagotchi? tamagotchi;
 }

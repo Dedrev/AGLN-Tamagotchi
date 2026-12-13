@@ -17,19 +17,20 @@ public class Item
 
 public class Pizza : Item
 {
-    Pizza()
+    public Pizza()
     {
+        this.name = "Pizza";
         this.itemType = ItemType.consumable;
         this.cooldown = 0;
     }
 
-    public void
 }
 
 public class Crack : Item
 {
-    Crack()
+    public Crack()
     {
+        this.name = "Crack";
         this.itemType = ItemType.consumable | ItemType.fightConsumable;
         this.cooldown = 3;
     }

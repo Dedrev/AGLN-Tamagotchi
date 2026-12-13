@@ -1,6 +1,8 @@
+
 using Terminal.Gui.Views;
 using Terminal.Gui.ViewBase;
 
+using AGLN_Tamagotchi.Model;
 using AGLN_Tamagotchi.Tools;
 using AGLN_Tamagotchi.Views.Components;
 
@@ -19,11 +21,16 @@ public class TamagotchiView
             Height = Dim.Fill()
         };
 
+        Player player = new()
+        {
+            items = new List<Item> { new Pizza(), new Crack() }
+        };
+
 
 
         View textBox = Boxes.TextBox(window);
 
-        View selectBox = drawMainMenue(window);
+        View selectBox = drawMainMenue(window, player);
 
         Ascii ascii = new("Dev", "CoolestGuy.txt")
         {
@@ -65,14 +72,27 @@ public class TamagotchiView
         return window;
     }
 
-    public static View drawInventory(Window window)
+    public static View drawInventory(Window window, Player player)
     {
+        List<Button> buttons = new();
+        foreach (Item item in player.items!)
+        {
 
+            buttons.Add(new()
+            {
+                Title = item.name ?? "Void",
+                X = Pos.Center(),
+                Y = Pos.Center(),
+                Height = Dim.Auto(),
+                Width = Dim.Auto()
+            });
+        }
+        return Boxes.Inventory(window, buttons.ToArray());
     }
 
-    public static View drawMainMenue(Window window)
+    public static View drawMainMenue(Window window, Player player)
     {
-        Button Play = new()
+        Button playButton = new()
         {
             Title = "Fuettern",
             X = Pos.Center(),
@@ -80,7 +100,7 @@ public class TamagotchiView
             Height = Dim.Auto(),
             Width = Dim.Auto()
         };
-        Button Inventory = new()
+        Button inventoryButton = new()
         {
             Title = "Inventar",
             X = Pos.Center(),
@@ -88,7 +108,12 @@ public class TamagotchiView
             Height = Dim.Auto(),
             Width = Dim.Auto()
         };
-        Button Sleep = new()
+        inventoryButton.Accepted += (_, _) =>
+        {
+            View invent = drawInventory(window, player);
+            window.Add(invent);
+        };
+        Button sleepButton = new()
         {
             Title = "Fuettern",
             X = Pos.Center(),
@@ -97,7 +122,7 @@ public class TamagotchiView
             Width = Dim.Auto()
         };
 
-        Button[] buttons = { Play, Inventory, Sleep };
+        Button[] buttons = { playButton, inventoryButton, sleepButton };
 
         return Boxes.SelectBox(window, buttons);
     }
