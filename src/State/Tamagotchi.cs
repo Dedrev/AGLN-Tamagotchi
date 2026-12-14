@@ -4,7 +4,7 @@ namespace AGLN_Tamagotchi.State;
 public enum PassiveEffect
 {
     // im pretty smarty panty
-    None = 0,
+    Alive = 0b0,
     Dead = 0b1,
     Unconscouis = 1 << 2,
     Burning = 1 << 3,

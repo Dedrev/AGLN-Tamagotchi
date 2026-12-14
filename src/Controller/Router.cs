@@ -33,4 +33,10 @@ public class ViewRouter : Render
         this.Add(component);
         getCurrentView().components[index] = component;
     }
+
+    public void savePlayerData(Player player)
+    {
+        db.Players.Add(player);
+        db.SaveChanges();
+    }
 }

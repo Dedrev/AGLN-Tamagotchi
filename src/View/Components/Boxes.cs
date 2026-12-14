@@ -20,17 +20,17 @@ public class Stats : View
             X = Pos.Center(),
             Y = 0,
             CanFocus = false,
-            Text = $"Tamagotchi | Level: {player.tamagotchi.level}",
+            Text = $"{player.activeTamagotchi.name} | Level: {player.activeTamagotchi.level}",
         };
 
         Dictionary<string, string> values = new()
         {
-            ["Name"] = player.tamagotchi.name,
-            ["Leben"] = player.tamagotchi.health.ToString(),
-            ["Hunger"] = player.tamagotchi.hunger.ToString(),
-            ["Betrunkenheit"] = player.tamagotchi.drunkness.ToString(),
-            ["Muedigkeit"] = player.tamagotchi.sleepyness.ToString(),
-            ["Happiness"] = player.tamagotchi.happiness.ToString(),
+            ["Status"] = player.activeTamagotchi.passiveEffects.ToString(),
+            ["Leben"] = player.activeTamagotchi.health.ToString(),
+            ["Hunger"] = player.activeTamagotchi.hunger.ToString(),
+            ["Betrunkenheit"] = player.activeTamagotchi.drunkness.ToString(),
+            ["Muedigkeit"] = player.activeTamagotchi.sleepyness.ToString(),
+            ["Happiness"] = player.activeTamagotchi.happiness.ToString(),
         };
 
         string stringStats = "";
@@ -57,7 +57,7 @@ public class Stats : View
         {
             X = 2,
             Y = 0,
-            Width = 30,
+            Width = Dim.Auto(),
             Height = Dim.Auto(),
             CanFocus = true,
         };

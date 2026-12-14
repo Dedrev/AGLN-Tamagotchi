@@ -4,6 +4,7 @@ namespace AGLN_Tamagotchi.Model;
 
 public class Item
 {
+    public int Id { get; set; }
     public string? name;
     public string? description;
     public ItemType itemType;
@@ -39,8 +40,8 @@ public class Pizza : Item
     override
     protected void effect(Player player)
     {
-        player.tamagotchi.eat(40);
-        File.WriteAllText("test.log", player.tamagotchi.hunger.ToString());
+        player.activeTamagotchi.eat(40);
+        File.WriteAllText("test.log", player.activeTamagotchi.hunger.ToString());
     }
 
 }
@@ -57,7 +58,7 @@ public class Belt : Item
     override
     protected void effect(Player player)
     {
-        player.tamagotchi.play(67);
+        player.activeTamagotchi.play(67);
     }
 }
 
@@ -73,7 +74,7 @@ public class AnimeFigure : Item
     override
     protected void effect(Player player)
     {
-        player.tamagotchi.play(50);
+        player.activeTamagotchi.play(50);
     }
 }
 
@@ -89,7 +90,7 @@ public class Crack : Item
     override
       protected void effect(Player player)
     {
-        player.tamagotchi.eat(-10);
-        player.tamagotchi.happiness = 100;
+        player.activeTamagotchi.eat(-10);
+        player.activeTamagotchi.happiness = 100;
     }
 }

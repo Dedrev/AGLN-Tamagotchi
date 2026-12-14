@@ -1,10 +1,15 @@
 using AGLN_Tamagotchi.Model;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AGLN_Tamagotchi.Model;
 
 
 public class Player
 {
-    public List<Item>? items;
-    public Tamagotchi tamagotchi = new();
+    public int Id { get; set; }
+    public List<Item> items { get; set; } = new();
+    public int currentActive { get; set; } = 0;
+    public List<Tamagotchi> tamagotchis { get; set; } = new();
+    [NotMapped]
+    public Tamagotchi activeTamagotchi { get => tamagotchis[currentActive]; set => tamagotchis[currentActive] = value; }
 }

@@ -68,13 +68,18 @@ public class TamagotchiView : WindowView
 
     public static View drawMainMenue(ViewRouter router, Player player)
     {
-        Button playButton = new()
+        Button fightButton = new()
         {
             Title = "Keampfen",
             X = Pos.Center(),
             Y = Pos.Center(),
             Height = Dim.Auto(),
             Width = Dim.Auto()
+        };
+        fightButton.Accepted += (_, _) =>
+        {
+            router.savePlayerData(player);
+            router.renderRoute("Battle");
         };
         Button inventoryButton = new()
         {
@@ -87,6 +92,7 @@ public class TamagotchiView : WindowView
         inventoryButton.Accepted += (_, _) =>
         {
             inventoryButton.Enabled = false;
+            router.savePlayerData(player);
             View invent = drawInventory(router, player, inventoryButton);
             router.Add(invent);
         };
@@ -100,10 +106,12 @@ public class TamagotchiView : WindowView
         };
         sleepButton.Accepted += (_, _) =>
         {
-            player.tamagotchi.sleep();
+            player.activeTamagotchi.sleep();
+            router.savePlayerData(player);
+            router.rerenderComponent(drawStats(router, player), 0);
         };
 
-        Button[] buttons = { playButton, inventoryButton, sleepButton };
+        Button[] buttons = { fightButton, inventoryButton, sleepButton };
 
         return SelectBox.createStdSelectBox(router, buttons);
     }

@@ -1,70 +1,56 @@
-
+using Terminal.Gui.App;
 using Terminal.Gui.Views;
 using Terminal.Gui.ViewBase;
 
+using AGLN_Tamagotchi.Data;
+using AGLN_Tamagotchi.Controller;
 using AGLN_Tamagotchi.Model;
-using AGLN_Tamagotchi.Views.Components.Boxes;
 using AGLN_Tamagotchi.Views.Components;
+using AGLN_Tamagotchi.Views.Components.Boxes;
 
 namespace AGLN_Tamagotchi.Views;
 
-public class BattleView
+public class BattleView : WindowView
 {
-    public static Window render()
+    public Player player;
+
+    public BattleView(ViewRouter viewRouter, Player player) : base()
     {
-        Window window = new()
+        this.player = player;
+
+        Model.Tamagotchi enemy = new PunPun();
+
+        components = new()
         {
-            Title = "Greeting App (Esc to quit)",
-            X = 0,
-            Y = 0,
-            Width = Dim.Fill(),
-            Height = Dim.Fill()
+            drawStats(viewRouter, player),
+            new TextBox(viewRouter, ""),
+            drawMainMenue(viewRouter, player, enemy),
+            new Ascii("Dev", "CoolestGuy.txt")
+            {
+                X = Pos.Center(),
+                Y = Pos.Center(),
+                Height = Dim.Auto(),
+                Width = Dim.Auto(),
+            },
         };
 
-        Player player = new()
-        {
-            items = new List<Item> { new Pizza(), new Crack() },
-            tamagotchi = new Model.PunPun()
-        };
-
-        PunPun punpun = new();
-
-        View stats = drawStats(window, player);
-
-        View textBox = TextBox.createConversationTextbox(window, "test");
-
-        View selectBox = drawMainMenue(window, player, punpun);
-
-        Ascii ascii = new("Dev", "CoolestGuy.txt")
-        {
-            X = Pos.Center() - 50,
-            Y = Pos.Center(),
-            Height = Dim.Auto(),
-            Width = Dim.Auto()
-        };
-
-        Ascii asciiEnemy = new("Dev", "CoolestGuy.txt")
-        {
-            X = Pos.Center() + 50,
-            Y = Pos.Center(),
-            Height = Dim.Auto(),
-            Width = Dim.Auto()
-        };
-
-        window.Add(ascii, textBox, selectBox, stats, asciiEnemy);
-        return window;
+        foreach (View component in components)
+            this.Add(component);
     }
 
     public static View drawStats(Window window, Player player)
     {
-        return new Stats(window, player);
+        return Stats.createStandardStats(window, player);
     }
 
-    public static View drawInventory(Window window, Player player, View parent)
+    public static View drawInventory(ViewRouter router, Player player, View parent)
     {
         List<Button> buttons = new();
         foreach (Item item in player.items!)
         {
+            if ((item.itemType & State.ItemType.Fight) == 0)
+                continue;
+
             Button button = new()
             {
                 Title = item.name + $" ({item.itemType.ToString()})" ?? "Void",
@@ -77,21 +63,15 @@ public class BattleView
             button.Accepted += (_, _) =>
             {
                 item.useItem(player);
-                window.Add(new Label
-                {
-                    Title = player.tamagotchi!.hunger.ToString(),
-                    X = 0,
-                    Y = Pos.Center(),
-                    Height = Dim.Auto(),
-                    Width = Dim.Auto()
-                });
+                router.rerenderComponent(drawStats(router, player), 0);
             };
             buttons.Add(button);
         }
-        return InventoryBox.createStandardInventory(window, buttons.ToArray(), parent);
+
+        return InventoryBox.createStandardInventory(router, buttons.ToArray(), parent);
     }
 
-    public static View drawMainMenue(Window window, Player player, Model.Tamagotchi enemy)
+    public static View drawMainMenue(ViewRouter router, Player player, Model.Tamagotchi enemy)
     {
         Button attackButton = new()
         {
@@ -104,11 +84,9 @@ public class BattleView
 
         attackButton.Accepted += (_, _) =>
         {
-            View invent = drawAttackMenue(window, player, enemy);
-            window.Add(invent);
+            router.rerenderComponent(drawAttackMenue(router, player, enemy), 2);
+
         };
-
-
         Button inventoryButton = new()
         {
             Title = "Inventar",
@@ -119,20 +97,33 @@ public class BattleView
         };
         inventoryButton.Accepted += (_, _) =>
         {
-            View invent = BattleView.drawAttackMenue(window, player, enemy);
-            window.Add(invent);
+            inventoryButton.Enabled = false;
+            View invent = drawInventory(router, player, inventoryButton);
+            router.Add(invent);
+        };
+        Button sleepButton = new()
+        {
+            Title = "Schlafen",
+            X = Pos.Center(),
+            Y = Pos.Center(),
+            Height = Dim.Auto(),
+            Width = Dim.Auto()
+        };
+        sleepButton.Accepted += (_, _) =>
+        {
+            player.activeTamagotchi.sleep();
+            router.rerenderComponent(drawStats(router, player), 0);
         };
 
+        Button[] buttons = { attackButton, inventoryButton, sleepButton };
 
-        Button[] buttons = { attackButton, inventoryButton };
-
-        return SelectBox.createStdSelectBox(window, buttons);
+        return SelectBox.createStdSelectBox(router, buttons);
     }
 
     public static View drawAttackMenue(Window window, Player player, Model.Tamagotchi enemy)
     {
         List<Button> buttons = new();
-        foreach (Attack attack in player.tamagotchi.attacks)
+        foreach (Attack attack in player.activeTamagotchi.attacks)
         {
             Button button = new()
             {
@@ -145,10 +136,10 @@ public class BattleView
 
             button.Accepted += (_, _) =>
             {
-                player.tamagotchi.attack(enemy, attack);
+                player.activeTamagotchi.attack(enemy, attack);
                 window.Add(new Label
                 {
-                    Title = player.tamagotchi!.hunger.ToString(),
+                    Title = player.activeTamagotchi.hunger.ToString(),
                     X = 0,
                     Y = Pos.Center(),
                     Height = Dim.Auto(),

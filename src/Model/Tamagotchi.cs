@@ -6,6 +6,8 @@ namespace AGLN_Tamagotchi.Model;
 
 public class Tamagotchi
 {
+    public int Id { get; set; }
+
     public string name = "ERROR";
     public float hunger = 0;
     public float health = 100;
@@ -24,13 +26,13 @@ public class Tamagotchi
     // Emotional tendencies
     public float happiness = 100;
     public float sadness = 0;
-    public float bridfull = 50;
+    public float pridefull = 50;
     public float slothfull = 50;
 
     public Attack[] attacks = new Attack[4];
 
-    PassiveEffect passiveEffects;
-    ElementType elementType;
+    public PassiveEffect passiveEffects;
+    public ElementType elementType;
 
     // ngl pretty op
     void updatePassiveDamage()
@@ -57,24 +59,29 @@ public class Tamagotchi
     {
         // State Checks 
         // Hunger 
-        if (hunger > 100)
+        if (hunger > 200)
+            passiveEffects |= PassiveEffect.Dead;
+        else if (hunger > 100)
             passiveEffects |= PassiveEffect.Unconscouis;
-        else if (hunger > 200)
+        else if (hunger < -50)
             passiveEffects |= PassiveEffect.Dead;
         else if (hunger <= 0)
             passiveEffects |= PassiveEffect.Malnourisht;
-        else if (hunger < -50)
-            passiveEffects |= PassiveEffect.Dead;
         else
             passiveEffects &= ~(PassiveEffect.Unconscouis | PassiveEffect.Malnourisht);
 
         // Sleepyness
-        if (sleepyness > 100)
-            passiveEffects |= PassiveEffect.Sluggish;
-        else if (sleepyness > 200)
+        if (sleepyness > 200)
             passiveEffects |= PassiveEffect.Unconscouis;
+        else if (sleepyness > 100)
+            passiveEffects |= PassiveEffect.Sluggish;
+        else if (sleepyness < -200)
+            passiveEffects |= PassiveEffect.Dead;
+        else if (sleepyness < -40)
+            passiveEffects |= PassiveEffect.Sluggish;
         else
             passiveEffects &= ~(PassiveEffect.Sluggish | PassiveEffect.Unconscouis);
+
         // Happiness
         if (happiness == 0)
             passiveEffects |= PassiveEffect.Deppressed;
@@ -87,23 +94,48 @@ public class Tamagotchi
             passiveEffects |= PassiveEffect.Dead;
 
     }
-
-    public void eat(float filling)
+    public bool canTakeAction()
     {
-        this.hunger -= filling;
+        if ((passiveEffects & PassiveEffect.Dead) > 0)
+            return false;
 
+        return true;
     }
 
-    public void play(float fullfilling)
+    public ActionSuccess eat(float filling)
     {
+        if (!canTakeAction())
+            return ActionSuccess.Failure;
+
+        this.hunger -= filling;
+        this.checkStates();
+
+        return ActionSuccess.Success;
+    }
+
+    public ActionSuccess play(float fullfilling)
+    {
+        if (!canTakeAction())
+            return ActionSuccess.Failure;
+
         this.happiness += fullfilling;
         if (this.happiness > 100)
             this.happiness = 100;
+
+        this.checkStates();
+
+        return ActionSuccess.Success;
     }
 
-    public void sleep()
+    public bool sleep()
     {
+        if (!canTakeAction())
+            return false;
+
         this.sleepyness -= 30;
+        this.checkStates();
+
+        return true;
     }
 
     public ActionSuccess damage(Attack attack)
@@ -145,22 +177,6 @@ public class Tamagotchi
 
 public class PunPun : Tamagotchi
 {
-    // BattleStats
-    float luck = 1;
-    float strength = 1;
-    float speed = 1;
-    float defense = 1;
-    float elementalDefense = 1;
-
-    // Emotional tendencies
-    float happines = 1;
-    float sadness = 1;
-    float bridfull = 1;
-    float slothfull = 1;
-
-    bool unconscouis = false;
-    bool dead = false;
-
     public PunPun()
     {
 

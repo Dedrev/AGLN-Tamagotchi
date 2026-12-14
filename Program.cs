@@ -23,7 +23,9 @@ internal class Program
             Player player = new()
             {
                 items = new List<Item> { new Pizza(), new Crack() },
-                tamagotchi = new PunPun()
+                tamagotchis = new(){
+                  new PunPun()
+                }
             };
 
             ViewRouter viewRouter = new(db)
@@ -64,14 +66,7 @@ internal class Program
       {
           // Main View
           ["Tamagotchi"] = new TamagotchiView(router, player),
-          // {
-          //     X = 0,
-          //     Y = 0,
-          //     Width = Dim.Fill(),
-          //     Height = Dim.Fill(),
-          // },
-
-          ["Battle"] = new TamagotchiView(router, player),
+          ["Battle"] = new BattleView(router, player),
       };
 
 
