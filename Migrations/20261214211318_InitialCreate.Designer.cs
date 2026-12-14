@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AGLN_Tamagotchi.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261214201026_InitialCreate")]
+    [Migration("20261214211318_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -57,6 +57,39 @@ namespace AGLN_Tamagotchi.Migrations
 
                     b.Property<int?>("PlayerId")
                         .HasColumnType("INTEGER");
+
+                    b.Property<float>("drunkness")
+                        .HasColumnType("REAL");
+
+                    b.Property<int>("elementType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<float>("happiness")
+                        .HasColumnType("REAL");
+
+                    b.Property<float>("health")
+                        .HasColumnType("REAL");
+
+                    b.Property<float>("hunger")
+                        .HasColumnType("REAL");
+
+                    b.Property<uint>("level")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("passiveEffects")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<float>("pridefull")
+                        .HasColumnType("REAL");
+
+                    b.Property<float>("sadness")
+                        .HasColumnType("REAL");
+
+                    b.Property<float>("sleepyness")
+                        .HasColumnType("REAL");
+
+                    b.Property<float>("slothfull")
+                        .HasColumnType("REAL");
 
                     b.HasKey("Id");
 

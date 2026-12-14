@@ -36,7 +36,7 @@ public class ViewRouter : Render
 
     public void savePlayerData(Player player)
     {
-        db.Players.Add(player);
+        db.Players.Update(player);
         db.SaveChanges();
     }
 }

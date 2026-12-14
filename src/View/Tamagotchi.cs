@@ -12,17 +12,20 @@ namespace AGLN_Tamagotchi.Views;
 
 public class TamagotchiView : WindowView
 {
+
+    public ViewRouter router;
     public Player player;
 
     public TamagotchiView(ViewRouter viewRouter, Player player) : base()
     {
+        this.router = viewRouter;
         this.player = player;
 
         components = new()
         {
             drawStats(viewRouter, player),
             new TextBox(viewRouter, ""),
-            drawMainMenue(viewRouter, player),
+            drawMainMenue(),
             new Ascii("Dev", "CoolestGuy.txt")
             {
                 X = Pos.Center(),
@@ -41,14 +44,14 @@ public class TamagotchiView : WindowView
         return Stats.createStandardStats(window, player);
     }
 
-    public static View drawInventory(ViewRouter router, Player player, View parent)
+    public View drawInventory(View parent)
     {
         List<Button> buttons = new();
         foreach (Item item in player.items!)
         {
             Button button = new()
             {
-                Title = item.name + $" ({item.itemType.ToString()})" ?? "Void",
+                Title = item.name + $" ({item.name.ToString()}) x {item.count}",
                 X = Pos.Center(),
                 Y = Pos.Center(),
                 Height = Dim.Auto(),
@@ -58,6 +61,7 @@ public class TamagotchiView : WindowView
             button.Accepted += (_, _) =>
             {
                 item.useItem(player);
+                File.AppendAllLines("game.log", player.items.Select(i => $"{i.name}"));
                 router.rerenderComponent(drawStats(router, player), 0);
             };
             buttons.Add(button);
@@ -66,7 +70,7 @@ public class TamagotchiView : WindowView
         return InventoryBox.createStandardInventory(router, buttons.ToArray(), parent);
     }
 
-    public static View drawMainMenue(ViewRouter router, Player player)
+    public View drawMainMenue()
     {
         Button fightButton = new()
         {
@@ -81,6 +85,21 @@ public class TamagotchiView : WindowView
             router.savePlayerData(player);
             router.renderRoute("Battle");
         };
+        Button playButton = new()
+        {
+            Title = "Spielen",
+            X = Pos.Center(),
+            Y = Pos.Center(),
+            Height = Dim.Auto(),
+            Width = Dim.Auto()
+        };
+        playButton.Accepted += (_, _) =>
+        {
+            player.activeTamagotchi.play(25);
+            player.activeTamagotchi.sleepyness += 15;
+            router.rerenderComponent(drawStats(router, player), 0);
+        };
+
         Button inventoryButton = new()
         {
             Title = "Inventar",
@@ -92,8 +111,8 @@ public class TamagotchiView : WindowView
         inventoryButton.Accepted += (_, _) =>
         {
             inventoryButton.Enabled = false;
+            View invent = drawInventory(inventoryButton);
             router.savePlayerData(player);
-            View invent = drawInventory(router, player, inventoryButton);
             router.Add(invent);
         };
         Button sleepButton = new()
@@ -111,7 +130,7 @@ public class TamagotchiView : WindowView
             router.rerenderComponent(drawStats(router, player), 0);
         };
 
-        Button[] buttons = { fightButton, inventoryButton, sleepButton };
+        Button[] buttons = { fightButton, playButton, inventoryButton, sleepButton };
 
         return SelectBox.createStdSelectBox(router, buttons);
     }

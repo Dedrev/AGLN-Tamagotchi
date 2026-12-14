@@ -5,8 +5,8 @@ namespace AGLN_Tamagotchi.Model;
 public class Item
 {
     public int Id { get; set; }
-    public string? name;
-    public string? description;
+    public string name = "ERROR";
+    public string description = "ERROR";
     public ItemType itemType;
     public uint cooldown;
     public uint buffTime;
@@ -19,11 +19,16 @@ public class Item
 
     public void useItem(Player player)
     {
+        if (count <= 0)
+            return;
+
         effect(player);
         if ((itemType & ItemType.Consumable) > 0)
         {
             count--;
         }
+
+
     }
 }
 

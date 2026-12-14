@@ -47,6 +47,17 @@ namespace AGLN_Tamagotchi.Migrations
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
+                    hunger = table.Column<float>(type: "REAL", nullable: false),
+                    health = table.Column<float>(type: "REAL", nullable: false),
+                    drunkness = table.Column<float>(type: "REAL", nullable: false),
+                    sleepyness = table.Column<float>(type: "REAL", nullable: false),
+                    level = table.Column<uint>(type: "INTEGER", nullable: false),
+                    happiness = table.Column<float>(type: "REAL", nullable: false),
+                    sadness = table.Column<float>(type: "REAL", nullable: false),
+                    pridefull = table.Column<float>(type: "REAL", nullable: false),
+                    slothfull = table.Column<float>(type: "REAL", nullable: false),
+                    passiveEffects = table.Column<int>(type: "INTEGER", nullable: false),
+                    elementType = table.Column<int>(type: "INTEGER", nullable: false),
                     PlayerId = table.Column<int>(type: "INTEGER", nullable: true)
                 },
                 constraints: table =>

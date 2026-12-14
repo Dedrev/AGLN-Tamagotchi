@@ -44,20 +44,23 @@ internal class Program
 
     private static Player initSave(AppDbContext db)
     {
-        Player? player = db.Players
-          .Include(p => p.tamagotchis)
-          .Include(p => p.items)
-          .FirstOrDefault();
+        Player? player = db.Players.Include(p => p.tamagotchis).Include(p => p.items).FirstOrDefault();
         if (player != null)
             return player;
 
-        return new()
+        player = new()
         {
-            items = new List<Item> { new Pizza(), new Crack() },
+            items = new List<Item> { },
             tamagotchis = new(){
                   new PunPun()
                 }
         };
+
+        db.Players.Add(player);
+
+        db.SaveChanges();
+
+        return player;
     }
 
     // Migrates Migrations and Creates DatabaseConnection Handler

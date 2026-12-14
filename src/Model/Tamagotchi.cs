@@ -90,8 +90,10 @@ public class Tamagotchi
 
 
         // Death State
-        if (health == 0)
+        if (health <= -50)
             passiveEffects |= PassiveEffect.Dead;
+        else if (health <= 0)
+            passiveEffects |= PassiveEffect.Unconscouis;
 
     }
     public bool canTakeAction()
@@ -133,6 +135,7 @@ public class Tamagotchi
             return false;
 
         this.sleepyness -= 30;
+        this.happiness -= 5;
         this.checkStates();
 
         return true;
@@ -143,14 +146,16 @@ public class Tamagotchi
         float critChance = (Random.Shared.NextSingle() > (0.03 * this.luck)) ? 1f : 0f;
         float critDamage = critChance * attack.damage * 0.4f;
         float relDamage = attack.damage * TypeChart.ElementEffectivness(attack.elementType, this.elementType) + critDamage;
-        this.health -= health;
+        this.health -= relDamage;
+        this.happiness -= 0.01f * relDamage;
+        this.sleepyness += 0.03f * relDamage;
         return critChance == 0f ? ActionSuccess.CriticalSuccess : ActionSuccess.Success;
     }
 
     public ActionSuccess attack(Tamagotchi tamagotchi, Attack attack)
     {
 
-        this.sleepyness += 2;
+        this.sleepyness += 3;
 
         float synergy = (float)(elementType & attack.elementType) * 1.5f;
         Attack tmpAttack = attack;
