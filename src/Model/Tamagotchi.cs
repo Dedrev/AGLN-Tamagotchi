@@ -9,30 +9,30 @@ public class Tamagotchi
     public int Id { get; set; }
 
     public string name = "ERROR";
-    public float hunger = 0;
-    public float health = 100;
-    public float drunkness = 0;
-    public float sleepyness = 0;
+    public float hunger { get; set; } = 0;
+    public float health { get; set; } = 100;
+    public float drunkness { get; set; } = 0;
+    public float sleepyness { get; set; } = 0;
 
-    public uint level = 1;
+    public uint level { get; set; } = 1;
 
     // BattleStats
-    float luck = 1;
-    float strength = 1;
-    float speed = 1;
-    float defense = 1;
-    float elementalDefense = 1;
+    float luck { get; set; } = 1;
+    float strength { get; set; } = 1;
+    float speed { get; set; } = 1;
+    float defense { get; set; } = 1;
+    float elementalDefense { get; set; } = 1;
 
     // Emotional tendencies
-    public float happiness = 100;
-    public float sadness = 0;
-    public float pridefull = 50;
-    public float slothfull = 50;
+    public float happiness { get; set; } = 100;
+    public float sadness { get; set; } = 0;
+    public float pridefull { get; set; } = 50;
+    public float slothfull { get; set; } = 50;
 
     public Attack[] attacks = new Attack[4];
 
-    public PassiveEffect passiveEffects;
-    public ElementType elementType;
+    public PassiveEffect passiveEffects { get; set; }
+    public ElementType elementType { get; set; }
 
     // ngl pretty op
     void updatePassiveDamage()

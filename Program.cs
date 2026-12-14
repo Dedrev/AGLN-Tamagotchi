@@ -20,13 +20,7 @@ internal class Program
             using IApplication app = Application.Create();
             app.Init();
 
-            Player player = new()
-            {
-                items = new List<Item> { new Pizza(), new Crack() },
-                tamagotchis = new(){
-                  new PunPun()
-                }
-            };
+            Player player = initSave(db);
 
             ViewRouter viewRouter = new(db)
             {
@@ -46,6 +40,24 @@ internal class Program
         {
             File.AppendAllText("game.log", $"[MainCatch] {ex}\n\n");
         }
+    }
+
+    private static Player initSave(AppDbContext db)
+    {
+        Player? player = db.Players
+          .Include(p => p.tamagotchis)
+          .Include(p => p.items)
+          .FirstOrDefault();
+        if (player != null)
+            return player;
+
+        return new()
+        {
+            items = new List<Item> { new Pizza(), new Crack() },
+            tamagotchis = new(){
+                  new PunPun()
+                }
+        };
     }
 
     // Migrates Migrations and Creates DatabaseConnection Handler
@@ -71,6 +83,3 @@ internal class Program
 
 
 }
-
-
-
