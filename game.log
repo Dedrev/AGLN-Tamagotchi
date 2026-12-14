@@ -1,11 +1,6 @@
-[MainCatch] System.IndexOutOfRangeException: Index was outside the bounds of the array.
-   at AGLN_Tamagotchi.Views.Components.Boxes.SelectBox(Window window, Button[] buttons, Int32 margin) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Components/Components.cs:line 52
-   at AGLN_Tamagotchi.Views.TamagotchiView.render() in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Tamagotchi.cs:line 44
-   at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 21
-
 [MainCatch] System.NullReferenceException: Object reference not set to an instance of an object.
-   at AGLN_Tamagotchi.Model.Pizza.useItem(Player player) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/Model/Item.cs:line 30
-   at AGLN_Tamagotchi.Views.TamagotchiView.<>c__DisplayClass1_1.<drawInventory>b__0(Object _, CommandEventArgs _) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Tamagotchi.cs:line 91
+   at AGLN_Tamagotchi.Views.BattleView.drawAttackMenue(Window window, Player player, Tamagotchi enemy) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Battle.cs:line 170
+   at AGLN_Tamagotchi.Views.BattleView.<>c__DisplayClass3_0.<drawMainMenue>b__0(Object _, CommandEventArgs _) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Battle.cs:line 140
    at Terminal.Gui.ViewBase.View.RaiseAccepted(ICommandContext ctx)
    at Terminal.Gui.ViewBase.View.DefaultAcceptHandler(ICommandContext ctx)
    at Terminal.Gui.ViewBase.View.InvokeCommand(Command command, ICommandContext ctx)
@@ -33,8 +28,72 @@
    at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 23
 
 [MainCatch] System.NullReferenceException: Object reference not set to an instance of an object.
-   at AGLN_Tamagotchi.Model.Pizza.useItem(Player player) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/Model/Item.cs:line 30
-   at AGLN_Tamagotchi.Views.TamagotchiView.<>c__DisplayClass1_1.<drawInventory>b__0(Object _, CommandEventArgs _) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Tamagotchi.cs:line 91
+   at AGLN_Tamagotchi.Views.BattleView.drawAttackMenue(Window window, Player player, Tamagotchi enemy) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Battle.cs:line 170
+   at AGLN_Tamagotchi.Views.BattleView.<>c__DisplayClass3_0.<drawMainMenue>b__0(Object _, CommandEventArgs _) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Battle.cs:line 140
+   at Terminal.Gui.ViewBase.View.RaiseAccepted(ICommandContext ctx)
+   at Terminal.Gui.ViewBase.View.DefaultAcceptHandler(ICommandContext ctx)
+   at Terminal.Gui.ViewBase.View.InvokeCommand(Command command, ICommandContext ctx)
+   at Terminal.Gui.ViewBase.View.InvokeCommand(Command command, ICommandBinding binding)
+   at Terminal.Gui.ViewBase.View.InvokeCommands(Command[] commands, ICommandBinding binding)
+   at Terminal.Gui.ViewBase.View.InvokeCommandsBoundToMouse(Mouse mouseEventArgs)
+   at Terminal.Gui.ViewBase.View.RaiseCommandsBoundToButtonFlags(Mouse args)
+   at Terminal.Gui.ViewBase.View.NewMouseEvent(Mouse mouse)
+   at Terminal.Gui.App.ApplicationMouse.HandleMouseGrab(View deepestViewUnderMouse, Mouse mouse)
+   at Terminal.Gui.App.ApplicationMouse.RaiseMouseEvent(Mouse mouseEvent)
+   at Terminal.Gui.App.ApplicationImpl.Driver_MouseEvent(Object sender, Mouse e)
+   at Terminal.Gui.Drivers.DriverImpl.<.ctor>b__1_2(Object s, Mouse e)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.RaiseSyntheticMouseEvent(Mouse mouse)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.RaiseMouseEventParsed(Mouse mouse)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.<.ctor>b__20_0(Object _, Mouse mouse)
+   at Terminal.Gui.Drivers.AnsiResponseParserBase.RaiseMouseEvent(String cur)
+   at Terminal.Gui.Drivers.AnsiResponseParserBase.HandleHeldContent()
+   at Terminal.Gui.Drivers.AnsiResponseParserBase.ProcessInputBaseImpl(Func`2 getCharAtIndex, Func`2 getObjectAtIndex, Action`1 appendOutput, Int32 inputLength, List`1 pendingPastes)
+   at Terminal.Gui.Drivers.AnsiResponseParserBase.ProcessInputBase(Func`2 getCharAtIndex, Func`2 getObjectAtIndex, Action`1 appendOutput, Int32 inputLength)
+   at Terminal.Gui.Drivers.AnsiResponseParser`1.ProcessInput(Tuple`2[] input)
+   at Terminal.Gui.Drivers.AnsiInputProcessor.Process(Char input)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.ProcessQueue()
+   at Terminal.Gui.App.ApplicationMainLoop`1.IterationImpl()
+   at Terminal.Gui.App.ApplicationMainLoop`1.Iteration()
+   at Terminal.Gui.App.MainLoopCoordinator`1.RunIteration()
+   at Terminal.Gui.App.ApplicationImpl.RunLoop(IRunnable runnable, Func`2 errorHandler)
+   at Terminal.Gui.App.ApplicationImpl.Run(IRunnable runnable, Func`2 errorHandler)
+   at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 23
+
+[MainCatch] System.NullReferenceException: Object reference not set to an instance of an object.
+   at AGLN_Tamagotchi.Views.BattleView.drawAttackMenue(Window window, Player player, Tamagotchi enemy) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Battle.cs:line 167
+   at AGLN_Tamagotchi.Views.BattleView.<>c__DisplayClass3_0.<drawMainMenue>b__0(Object _, CommandEventArgs _) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Battle.cs:line 137
+   at Terminal.Gui.ViewBase.View.RaiseAccepted(ICommandContext ctx)
+   at Terminal.Gui.ViewBase.View.DefaultAcceptHandler(ICommandContext ctx)
+   at Terminal.Gui.ViewBase.View.InvokeCommand(Command command, ICommandContext ctx)
+   at Terminal.Gui.ViewBase.View.InvokeCommand(Command command, ICommandBinding binding)
+   at Terminal.Gui.ViewBase.View.InvokeCommands(Command[] commands, ICommandBinding binding)
+   at Terminal.Gui.ViewBase.View.InvokeCommandsBoundToMouse(Mouse mouseEventArgs)
+   at Terminal.Gui.ViewBase.View.RaiseCommandsBoundToButtonFlags(Mouse args)
+   at Terminal.Gui.ViewBase.View.NewMouseEvent(Mouse mouse)
+   at Terminal.Gui.App.ApplicationMouse.HandleMouseGrab(View deepestViewUnderMouse, Mouse mouse)
+   at Terminal.Gui.App.ApplicationMouse.RaiseMouseEvent(Mouse mouseEvent)
+   at Terminal.Gui.App.ApplicationImpl.Driver_MouseEvent(Object sender, Mouse e)
+   at Terminal.Gui.Drivers.DriverImpl.<.ctor>b__1_2(Object s, Mouse e)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.RaiseSyntheticMouseEvent(Mouse mouse)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.RaiseMouseEventParsed(Mouse mouse)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.<.ctor>b__20_0(Object _, Mouse mouse)
+   at Terminal.Gui.Drivers.AnsiResponseParserBase.RaiseMouseEvent(String cur)
+   at Terminal.Gui.Drivers.AnsiResponseParserBase.HandleHeldContent()
+   at Terminal.Gui.Drivers.AnsiResponseParserBase.ProcessInputBaseImpl(Func`2 getCharAtIndex, Func`2 getObjectAtIndex, Action`1 appendOutput, Int32 inputLength, List`1 pendingPastes)
+   at Terminal.Gui.Drivers.AnsiResponseParserBase.ProcessInputBase(Func`2 getCharAtIndex, Func`2 getObjectAtIndex, Action`1 appendOutput, Int32 inputLength)
+   at Terminal.Gui.Drivers.AnsiResponseParser`1.ProcessInput(Tuple`2[] input)
+   at Terminal.Gui.Drivers.AnsiInputProcessor.Process(Char input)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.ProcessQueue()
+   at Terminal.Gui.App.ApplicationMainLoop`1.IterationImpl()
+   at Terminal.Gui.App.ApplicationMainLoop`1.Iteration()
+   at Terminal.Gui.App.MainLoopCoordinator`1.RunIteration()
+   at Terminal.Gui.App.ApplicationImpl.RunLoop(IRunnable runnable, Func`2 errorHandler)
+   at Terminal.Gui.App.ApplicationImpl.Run(IRunnable runnable, Func`2 errorHandler)
+   at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 23
+
+[MainCatch] System.NullReferenceException: Object reference not set to an instance of an object.
+   at AGLN_Tamagotchi.Views.BattleView.drawAttackMenue(Window window, Player player, Tamagotchi enemy) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Battle.cs:line 167
+   at AGLN_Tamagotchi.Views.BattleView.<>c__DisplayClass3_0.<drawMainMenue>b__0(Object _, CommandEventArgs _) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Battle.cs:line 137
    at Terminal.Gui.ViewBase.View.RaiseAccepted(ICommandContext ctx)
    at Terminal.Gui.ViewBase.View.DefaultAcceptHandler(ICommandContext ctx)
    at Terminal.Gui.ViewBase.View.InvokeCommand(Command command, ICommandContext ctx)
@@ -52,8 +111,62 @@
    at Terminal.Gui.Drivers.InputProcessorImpl`1.<.ctor>b__20_0(Object _, Mouse mouse)
    at Terminal.Gui.Drivers.AnsiResponseParserBase.HandleHeldContent()
    at Terminal.Gui.Drivers.AnsiResponseParserBase.ProcessInputBaseImpl(Func`2 getCharAtIndex, Func`2 getObjectAtIndex, Action`1 appendOutput, Int32 inputLength, List`1 pendingPastes)
+   at Terminal.Gui.Drivers.AnsiInputProcessor.Process(Char input)
    at Terminal.Gui.Drivers.InputProcessorImpl`1.ProcessQueue()
    at Terminal.Gui.App.ApplicationMainLoop`1.IterationImpl()
+   at Terminal.Gui.App.ApplicationMainLoop`1.Iteration()
+   at Terminal.Gui.App.MainLoopCoordinator`1.RunIteration()
+   at Terminal.Gui.App.ApplicationImpl.RunLoop(IRunnable runnable, Func`2 errorHandler)
+   at Terminal.Gui.App.ApplicationImpl.Run(IRunnable runnable, Func`2 errorHandler)
+   at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 23
+
+[MainCatch] System.NullReferenceException: Object reference not set to an instance of an object.
+   at AGLN_Tamagotchi.Views.BattleView.drawAttackMenue(Window window, Player player, Tamagotchi enemy) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Battle.cs:line 167
+   at AGLN_Tamagotchi.Views.BattleView.<>c__DisplayClass3_0.<drawMainMenue>b__1(Object _, CommandEventArgs _) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Battle.cs:line 152
+   at Terminal.Gui.ViewBase.View.RaiseAccepted(ICommandContext ctx)
+   at Terminal.Gui.ViewBase.View.DefaultAcceptHandler(ICommandContext ctx)
+   at Terminal.Gui.ViewBase.View.InvokeCommand(Command command, ICommandContext ctx)
+   at Terminal.Gui.ViewBase.View.InvokeCommand(Command command, ICommandBinding binding)
+   at Terminal.Gui.ViewBase.View.InvokeCommands(Command[] commands, ICommandBinding binding)
+   at Terminal.Gui.ViewBase.View.InvokeCommandsBoundToMouse(Mouse mouseEventArgs)
+   at Terminal.Gui.ViewBase.View.RaiseCommandsBoundToButtonFlags(Mouse args)
+   at Terminal.Gui.ViewBase.View.NewMouseEvent(Mouse mouse)
+   at Terminal.Gui.App.ApplicationMouse.HandleMouseGrab(View deepestViewUnderMouse, Mouse mouse)
+   at Terminal.Gui.App.ApplicationMouse.RaiseMouseEvent(Mouse mouseEvent)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.<.ctor>b__20_0(Object _, Mouse mouse)
+   at Terminal.Gui.Drivers.AnsiResponseParserBase.HandleHeldContent()
+   at Terminal.Gui.Drivers.AnsiResponseParserBase.ProcessInputBaseImpl(Func`2 getCharAtIndex, Func`2 getObjectAtIndex, Action`1 appendOutput, Int32 inputLength, List`1 pendingPastes)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.ProcessQueue()
+   at Terminal.Gui.App.ApplicationMainLoop`1.IterationImpl()
+   at Terminal.Gui.App.MainLoopCoordinator`1.RunIteration()
+   at Terminal.Gui.App.ApplicationImpl.RunLoop(IRunnable runnable, Func`2 errorHandler)
+   at Terminal.Gui.App.ApplicationImpl.Run(IRunnable runnable, Func`2 errorHandler)
+   at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 23
+
+[MainCatch] System.NullReferenceException: Object reference not set to an instance of an object.
+   at AGLN_Tamagotchi.Views.BattleView.drawAttackMenue(Window window, Player player, Tamagotchi enemy) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Battle.cs:line 167
+   at AGLN_Tamagotchi.Views.BattleView.<>c__DisplayClass3_0.<drawMainMenue>b__0(Object _, CommandEventArgs _) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Battle.cs:line 137
+   at Terminal.Gui.ViewBase.View.RaiseAccepted(ICommandContext ctx)
+   at Terminal.Gui.ViewBase.View.DefaultAcceptHandler(ICommandContext ctx)
+   at Terminal.Gui.ViewBase.View.InvokeCommand(Command command, ICommandContext ctx)
+   at Terminal.Gui.ViewBase.View.InvokeCommand(Command command, ICommandBinding binding)
+   at Terminal.Gui.ViewBase.View.InvokeCommands(Command[] commands, ICommandBinding binding)
+   at Terminal.Gui.ViewBase.View.InvokeCommandsBoundToMouse(Mouse mouseEventArgs)
+   at Terminal.Gui.ViewBase.View.RaiseCommandsBoundToButtonFlags(Mouse args)
+   at Terminal.Gui.ViewBase.View.NewMouseEvent(Mouse mouse)
+   at Terminal.Gui.App.ApplicationMouse.HandleMouseGrab(View deepestViewUnderMouse, Mouse mouse)
+   at Terminal.Gui.App.ApplicationMouse.RaiseMouseEvent(Mouse mouseEvent)
+   at Terminal.Gui.App.ApplicationImpl.Driver_MouseEvent(Object sender, Mouse e)
+   at Terminal.Gui.Drivers.DriverImpl.<.ctor>b__1_2(Object s, Mouse e)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.RaiseSyntheticMouseEvent(Mouse mouse)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.RaiseMouseEventParsed(Mouse mouse)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.<.ctor>b__20_0(Object _, Mouse mouse)
+   at Terminal.Gui.Drivers.AnsiResponseParserBase.HandleHeldContent()
+   at Terminal.Gui.Drivers.AnsiResponseParserBase.ProcessInputBaseImpl(Func`2 getCharAtIndex, Func`2 getObjectAtIndex, Action`1 appendOutput, Int32 inputLength, List`1 pendingPastes)
+   at Terminal.Gui.Drivers.AnsiInputProcessor.Process(Char input)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.ProcessQueue()
+   at Terminal.Gui.App.ApplicationMainLoop`1.IterationImpl()
+   at Terminal.Gui.App.ApplicationMainLoop`1.Iteration()
    at Terminal.Gui.App.MainLoopCoordinator`1.RunIteration()
    at Terminal.Gui.App.ApplicationImpl.RunLoop(IRunnable runnable, Func`2 errorHandler)
    at Terminal.Gui.App.ApplicationImpl.Run(IRunnable runnable, Func`2 errorHandler)

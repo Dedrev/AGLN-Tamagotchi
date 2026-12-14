@@ -24,21 +24,28 @@ public class BattleView
         Player player = new()
         {
             items = new List<Item> { new Pizza(), new Crack() },
-            tamagotchi = new Model.Tamagotchi()
-            {
-                name = "PunPun",
-            },
+            tamagotchi = new Model.PunPun()
         };
+
+        PunPun punpun = new();
 
         View stats = drawStats(window, player);
 
         View textBox = Boxes.TextBox(window);
 
-        View selectBox = drawMainMenue(window, player);
+        View selectBox = drawMainMenue(window, player, punpun);
 
         Ascii ascii = new("Dev", "CoolestGuy.txt")
         {
-            X = Pos.Center(),
+            X = Pos.Center() - 50,
+            Y = Pos.Center(),
+            Height = Dim.Auto(),
+            Width = Dim.Auto()
+        };
+
+        Ascii asciiEnemy = new("Dev", "CoolestGuy.txt")
+        {
+            X = Pos.Center() + 50,
             Y = Pos.Center(),
             Height = Dim.Auto(),
             Width = Dim.Auto()
@@ -72,7 +79,7 @@ public class BattleView
         // };
 
         // window.Add(nameLabel, nameInput, statusLabel, greetButton);
-        window.Add(ascii, textBox, selectBox, stats);
+        window.Add(ascii, textBox, selectBox, stats, asciiEnemy);
         return window;
     }
 
@@ -114,25 +121,24 @@ public class BattleView
         return Inventory;
     }
 
-    public static View drawMainMenue(Window window, Player player)
+    public static View drawMainMenue(Window window, Player player, Model.Tamagotchi enemy)
     {
-        Button playButton = new()
+        Button attackButton = new()
         {
-            Title = "Keampfen",
+            Title = "Attackieren",
             X = Pos.Center(),
             Y = Pos.Center(),
             Height = Dim.Auto(),
             Width = Dim.Auto()
         };
 
-        Button feedButton = new()
+        attackButton.Accepted += (_, _) =>
         {
-            Title = "Fuettern",
-            X = Pos.Center(),
-            Y = Pos.Center(),
-            Height = Dim.Auto(),
-            Width = Dim.Auto()
+            View invent = drawAttackMenue(window, player, enemy);
+            window.Add(invent);
         };
+
+
         Button inventoryButton = new()
         {
             Title = "Inventar",
@@ -143,20 +149,45 @@ public class BattleView
         };
         inventoryButton.Accepted += (_, _) =>
         {
-            View invent = drawInventory(window, player);
+            View invent = BattleView.drawAttackMenue(window, player, enemy);
             window.Add(invent);
         };
-        Button sleepButton = new()
-        {
-            Title = "Schlafen",
-            X = Pos.Center(),
-            Y = Pos.Center(),
-            Height = Dim.Auto(),
-            Width = Dim.Auto()
-        };
 
-        Button[] buttons = { feedButton, inventoryButton, sleepButton };
+
+        Button[] buttons = { attackButton, inventoryButton };
 
         return Boxes.SelectBox(window, buttons);
+    }
+
+    public static View drawAttackMenue(Window window, Player player, Model.Tamagotchi enemy)
+    {
+        List<Button> buttons = new();
+        foreach (Attack attack in player.tamagotchi.attacks)
+        {
+            Button button = new()
+            {
+                Title = attack.name + $" ({attack.elementType.ToString()})" ?? "Void",
+                X = Pos.Center(),
+                Y = Pos.Center(),
+                Height = Dim.Auto(),
+                Width = Dim.Auto()
+            };
+
+            button.Accepted += (_, _) =>
+            {
+                player.tamagotchi.attack(enemy, attack);
+                window.Add(new Label
+                {
+                    Title = player.tamagotchi!.hunger.ToString(),
+                    X = 0,
+                    Y = Pos.Center(),
+                    Height = Dim.Auto(),
+                    Width = Dim.Auto()
+                });
+            };
+            buttons.Add(button);
+        }
+
+        return Boxes.SelectBox(window, buttons.ToArray());
     }
 }

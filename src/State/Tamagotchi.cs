@@ -36,12 +36,18 @@ public enum ElementType
     Fairy,
 }
 
-public enum AttackSuccess
+public enum ActionSuccess
 {
-    Hit,
-    Critical,
-    SelfHurting,
-    Missed,
+    // Examples
+    // Damage 
+    Success,
+    // Critcal Damage
+    CriticalSuccess,
+    // Miss
+    Failure,
+    // SelfHurting etc
+    CriticalFailure,
+
 }
 
 public enum SpecialTraits

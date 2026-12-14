@@ -9,57 +9,6 @@ namespace AGLN_Tamagotchi.Views.Components;
 
 public class Boxes
 {
-    public static View TextBox(Window window)
-    {
-        View view = new()
-        {
-            X = Pos.Center(),
-            Y = Pos.AnchorEnd(),
-            Width = window.Width,
-            Height = 20,
-            CanFocus = true,
-        };
-
-        view.Border.LineStyle = LineStyle.Double;
-        view.Border.Thickness = new Thickness(2);
-
-        Label label = new()
-        {
-            X = Pos.Center(),
-            Y = Pos.Center(),
-            CanFocus = false,
-            Text = "This is a fucking test",
-        };
-
-        view.Add(label);
-
-        return view;
-    }
-
-    public static View SelectBox(Window window, Button[] buttons, int margin = 2)
-    {
-        View view = new()
-        {
-            X = Pos.Left(window),
-            Y = Pos.Center(),
-            Width = Dim.Auto() + margin,
-            Height = Dim.Auto(),
-            CanFocus = false
-        };
-
-        view.Border.LineStyle = LineStyle.Double;
-        view.Border.Thickness = new Thickness(2);
-
-        for (int i = 0; i < buttons.Length; i++)
-        {
-            buttons[i].Y = i + i;
-            buttons[i].X = margin;
-            view.Add(buttons[i]);
-        }
-
-        return view;
-    }
-
     public static View Stats(Window window, Player player)
     {
         View view = new()
@@ -87,40 +36,38 @@ public class Boxes
             X = Pos.Left(view),
             Y = 2,
             CanFocus = false,
-            Text = $"Name: {player.tamagotchi.name}\nLeben: {player.tamagotchi.health}\nHunger: {player.tamagotchi.hunger}",
+            Text =
+              $"Name: {player.tamagotchi.name}\nLeben: {player.tamagotchi.health}\nHunger: {player.tamagotchi.hunger}\n",
         };
         ;
         view.Add(title, Stats);
 
         return view;
     }
+}
 
-    public static View Inventory(Window window, Button[] buttons, int margin = 2)
+public class Inventory : View
+{
+
+    public Inventory(Window window, Button[] buttons, int margin = 2)
     {
-        View panel = new()
-        {
-            X = Pos.Center(),
-            Y = 2,
-            Width = 50,
-            Height = 12
-        };
-        panel.Border.LineStyle = LineStyle.Double;
-        panel.Border.Thickness = new Thickness(2);
+        this.Border.LineStyle = LineStyle.Double;
+        this.Border.Thickness = new Thickness(2);
 
         // Content area larger than the 50x12 viewport so scrolling has room to move
-        panel.SetContentSize(new Size(50, 40));
-        panel.ViewportSettings |= ViewportSettingsFlags.HasVerticalScrollBar;
+        this.SetContentSize(new Size(50, 40));
+        this.ViewportSettings |= ViewportSettingsFlags.HasVerticalScrollBar;
 
-        panel.MouseEvent += (_, e) =>
+        this.MouseEvent += (_, e) =>
         {
             if (e.Flags.HasFlag(MouseFlags.WheeledUp))
             {
-                panel.ScrollVertical(-3);
+                this.ScrollVertical(-3);
                 e.Handled = true;
             }
             else if (e.Flags.HasFlag(MouseFlags.WheeledDown))
             {
-                panel.ScrollVertical(3);
+                this.ScrollVertical(3);
                 e.Handled = true;
             }
         };
@@ -139,7 +86,7 @@ public class Boxes
         {
             buttons[i].Y = i + i + 2;
             buttons[i].X = margin + 4;
-            panel.Add(buttons[i]);
+            this.Add(buttons[i]);
         }
 
         Button escape = new Button()
@@ -152,12 +99,86 @@ public class Boxes
         };
         escape.Accepted += (_, _) =>
         {
-            window.Remove(panel);
+            window.Remove(this);
         };
 
-        panel.Add(escape, title);
-        return panel;
+        this.Add(escape, title);
+    }
 
+    public static Inventory createStandardInventory(Window window, Button[] buttons, int margin = 2)
+    {
+        return new(window, buttons, margin)
+        {
+            X = Pos.Center(),
+            Y = 2,
+            Width = 50,
+            Height = 12
+        };
     }
 }
 
+public class SelectBox : View
+{
+    public SelectBox(Window window, Button[] buttons, int margin = 2)
+    {
+        this.Border.LineStyle = LineStyle.Double;
+        this.Border.Thickness = new Thickness(2);
+
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            buttons[i].Y = i + i;
+            buttons[i].X = margin;
+            this.Add(buttons[i]);
+        }
+    }
+
+    public static SelectBox createStdSelectBox(Window window, Button[] buttons, int margin = 2)
+    {
+        return new(window, buttons, margin)
+        {
+            X = Pos.Left(window),
+            Y = Pos.Center(),
+            Width = Dim.Auto() + margin,
+            Height = Dim.Auto(),
+            CanFocus = false
+        };
+    }
+}
+
+public class TextBox : View
+{
+    public Label TextBoxLabel;
+
+    public TextBox(Window window, string Text)
+    {
+        this.Border.LineStyle = LineStyle.Double;
+        this.Border.Thickness = new Thickness(2);
+
+        this.TextBoxLabel = new()
+        {
+            X = Pos.Center(),
+            Y = Pos.Center(),
+            CanFocus = false,
+            Text = Text,
+        };
+
+        this.Add(this.TextBoxLabel);
+    }
+
+    public static TextBox createConversationTextbox(Window window, string Text)
+    {
+        return new TextBox(window, Text)
+        {
+            X = Pos.Center(),
+            Y = Pos.AnchorEnd(),
+            Width = window.Width,
+            Height = 20,
+            CanFocus = true,
+        };
+    }
+
+    public void changeText(string text)
+    {
+        this.TextBoxLabel.Text = text;
+    }
+}

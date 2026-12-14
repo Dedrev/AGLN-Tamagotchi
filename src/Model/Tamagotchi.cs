@@ -10,6 +10,8 @@ public class Tamagotchi
     public float hunger = 0;
     public float health = 100;
     public float drunkness = 0;
+    public float fun = 100;
+    public float sleepyness = 0;
 
     public uint level = 1;
 
@@ -29,7 +31,7 @@ public class Tamagotchi
     bool unconscouis = false;
     bool dead = false;
 
-    Attack[] attacks = new Attack[4];
+    public Attack[] attacks = new Attack[4];
 
     PassiveEffect passiveEffects;
     ElementType elementType;
@@ -64,11 +66,14 @@ public class Tamagotchi
         return critChance == 0f ? AttackSuccess.Critical : AttackSuccess.Hit;
     }
 
-    private AttackSuccess attack(Tamagotchi tamagotchi, Attack attack)
+    public AttackSuccess attack(Tamagotchi tamagotchi, Attack attack)
     {
+
+        this.sleepyness += 2;
 
         float synergy = (float)(elementType & attack.elementType) * 1.5f;
         Attack tmpAttack = attack;
+
         PassiveEffect selfHurting = passiveEffects & (PassiveEffect.Confused | PassiveEffect.High);
         PassiveEffect incap = passiveEffects & PassiveEffect.Horny;
 
@@ -88,4 +93,41 @@ public class Tamagotchi
         tamagotchi.damage(attack);
         return AttackSuccess.Hit;
     }
+}
+
+public class PunPun : Tamagotchi
+{
+    public string? name = "PunPun";
+    public float hunger = 0;
+    public float health = 100;
+    public float drunkness = 0;
+
+    public uint level = 1;
+
+    // BattleStats
+    float luck = 1;
+    float strength = 1;
+    float speed = 1;
+    float defense = 1;
+    float elementalDefense = 1;
+
+    // Emotional tendencies
+    float happines = 1;
+    float sadness = 1;
+    float bridfull = 1;
+    float slothfull = 1;
+
+    bool unconscouis = false;
+    bool dead = false;
+
+    public PunPun()
+    {
+        this.attacks = new Attack[]{
+          new Attack(),
+          new Attack(),
+          new Attack(),
+          new Attack(),
+        };
+    }
+
 }

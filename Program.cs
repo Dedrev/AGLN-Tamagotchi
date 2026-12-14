@@ -37,13 +37,8 @@ internal class Program
         );
         Directory.CreateDirectory(dataDir);
 
-        var connectionString = new SqliteConnectionStringBuilder
-        {
-            DataSource = Path.Combine(dataDir, "tamagotchi.db")
-        }.ToString();
-
         var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseSqlite(connectionString)
+            .UseSqlite("tamagotchi.db")
             .Options;
 
         AppDbContext db = new AppDbContext(options);

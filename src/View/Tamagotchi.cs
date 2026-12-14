@@ -10,7 +10,8 @@ namespace AGLN_Tamagotchi.Views;
 
 public class TamagotchiView
 {
-    public static Window render()
+    private Label textBoxText;
+    public Window render()
     {
         Window window = new()
         {
@@ -24,10 +25,7 @@ public class TamagotchiView
         Player player = new()
         {
             items = new List<Item> { new Pizza(), new Crack() },
-            tamagotchi = new Model.Tamagotchi()
-            {
-                name = "PunPun",
-            },
+            tamagotchi = new Model.PunPun()
         };
 
         View stats = drawStats(window, player);
