@@ -180,6 +180,13 @@ public class Tamagotchi
 
         return tamagotchi.damage(attack);
     }
+
+    public void applyNegligence(int days)
+    {
+        this.hunger = days * 6;
+        this.health = days * 1;
+        this.happiness = days * 8;
+    }
 }
 
 public class PunPun : Tamagotchi

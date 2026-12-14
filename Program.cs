@@ -22,6 +22,10 @@ internal class Program
 
             Player player = initSave(db);
 
+            TimeSpan elapsed = DateTime.UtcNow - player.LastUpdatedAt;
+
+            player.activeTamagotchi.applyNegligence(elapsed.Days);
+
             ViewRouter viewRouter = new(db)
             {
                 X = 0,
