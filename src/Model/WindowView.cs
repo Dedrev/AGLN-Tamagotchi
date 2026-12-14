@@ -1,0 +1,16 @@
+using Terminal.Gui.ViewBase;
+
+namespace AGLN_Tamagotchi.Model;
+
+
+public class WindowView : View
+{
+    public WindowView()
+    {
+        this.Title = "Another Test";
+        this.X = 0;
+        this.Y = 0;
+        this.Width = Dim.Fill();
+        this.Height = Dim.Fill();
+    }
+}

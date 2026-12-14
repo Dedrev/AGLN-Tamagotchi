@@ -1,31 +1,33 @@
-
+using Terminal.Gui.App;
 using Terminal.Gui.Views;
 using Terminal.Gui.ViewBase;
 
+using AGLN_Tamagotchi.Data;
+using AGLN_Tamagotchi.Controller;
 using AGLN_Tamagotchi.Model;
 using AGLN_Tamagotchi.Views.Components;
 using AGLN_Tamagotchi.Views.Components.Boxes;
 
 namespace AGLN_Tamagotchi.Views;
 
-public class TamagotchiWindow : Render
+public class TamagotchiView : WindowView
 {
     public Player player;
-    public TamagotchiWindow(Player player)
+
+    public TamagotchiView(ViewRouter viewRouter, Player player) : base()
     {
         this.player = player;
 
-        this.windowComponents.Add(drawStats(this, player));
-        this.windowComponents.Add(new TextBox(this, "Test"));
-        this.windowComponents.Add(drawMainMenue(this, player));
-        this.windowComponents.Add(new Ascii("Dev", "CoolestGuy.txt")
+        this.Add(drawStats(viewRouter, player));
+        this.Add(new TextBox(viewRouter, this.Text));
+        this.Add(drawMainMenue(viewRouter, player));
+        this.Add(new Ascii("Dev", "CoolestGuy.txt")
         {
             X = Pos.Center(),
             Y = Pos.Center(),
             Height = Dim.Auto(),
             Width = Dim.Auto()
         });
-        this.renderComponents();
     }
 
     public static View drawStats(Window window, Player player)

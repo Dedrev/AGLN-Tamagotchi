@@ -5,6 +5,7 @@ using Terminal.Gui.Views;
 
 using AGLN_Tamagotchi.Model;
 using AGLN_Tamagotchi.Data;
+using AGLN_Tamagotchi.Controller;
 using AGLN_Tamagotchi.Views;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -25,10 +26,20 @@ internal class Program
                 tamagotchi = new PunPun()
             };
 
-            Window window = new();
-            window.Add(new TamagotchiView(player));
+            ViewRouter viewRouter = new(db)
+            {
+                Title = "Test",
+                X = 0,
+                Y = 0,
+                Width = Dim.Fill(),
+                Height = Dim.Fill()
+            };
 
-            app.Run(window);
+            viewRouter.windows = defineRoutes(db, player, viewRouter);
+
+            viewRouter.renderRoute("Tamagotchi");
+
+            app.Run(viewRouter);
         }
         catch (Exception ex)
         {
@@ -48,6 +59,23 @@ internal class Program
 
         return db;
     }
+
+    private static Dictionary<string, WindowView> defineRoutes(AppDbContext dbContext, Player player, ViewRouter router)
+      => new()
+      {
+          // Main View
+          ["Tamagotchi"] = new TamagotchiView(router, player),
+          // {
+          //     X = 0,
+          //     Y = 0,
+          //     Width = Dim.Fill(),
+          //     Height = Dim.Fill(),
+          // },
+
+          ["Battle"] = new TamagotchiView(router, player),
+      };
+
+
 }
 
 
