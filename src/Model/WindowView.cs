@@ -15,4 +15,6 @@ public class WindowView : View
         this.Width = Dim.Fill();
         this.Height = Dim.Fill();
     }
+
+    public virtual bool update() { return true; }
 }

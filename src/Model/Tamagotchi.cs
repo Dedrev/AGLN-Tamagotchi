@@ -55,17 +55,20 @@ public class Tamagotchi
            TypeChart.ElementEffectivness(ElementType.Bug, elementType) : 1f);
     }
 
-    void checkStates()
+    public void checkStates()
     {
         // State Checks 
         // Hunger 
-        if (hunger > 200)
+        if (hunger > 150)
             passiveEffects |= PassiveEffect.Dead;
         else if (hunger > 100)
-            passiveEffects |= PassiveEffect.Unconscouis;
-        else if (hunger < -50)
-            passiveEffects |= PassiveEffect.Dead;
-        else if (hunger <= 0)
+        {
+            passiveEffects |= PassiveEffect.Malnourisht;
+            health -= 10;
+        }
+        else if (hunger < -200)
+            health -= health;
+        else if (hunger <= -100)
             passiveEffects |= PassiveEffect.Malnourisht;
         else
             passiveEffects &= ~(PassiveEffect.Unconscouis | PassiveEffect.Malnourisht);
@@ -75,8 +78,6 @@ public class Tamagotchi
             passiveEffects |= PassiveEffect.Unconscouis;
         else if (sleepyness > 100)
             passiveEffects |= PassiveEffect.Sluggish;
-        else if (sleepyness < -200)
-            passiveEffects |= PassiveEffect.Dead;
         else if (sleepyness < -40)
             passiveEffects |= PassiveEffect.Sluggish;
         else
@@ -94,6 +95,8 @@ public class Tamagotchi
             passiveEffects |= PassiveEffect.Dead;
         else if (health <= 0)
             passiveEffects |= PassiveEffect.Unconscouis;
+        else
+            passiveEffects &= ~PassiveEffect.Dead;
 
     }
     public bool canTakeAction()
@@ -131,9 +134,8 @@ public class Tamagotchi
 
     public bool sleep()
     {
-        if (!canTakeAction())
+        if (!canTakeAction() || sleepyness <= -100)
             return false;
-
         this.sleepyness -= 30;
         this.happiness -= 5;
         this.checkStates();
@@ -184,7 +186,6 @@ public class PunPun : Tamagotchi
 {
     public PunPun()
     {
-
         this.name = "PunPun";
         this.hunger = 50;
         this.attacks = new Attack[]{

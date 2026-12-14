@@ -57,7 +57,6 @@ internal class Program
         };
 
         db.Players.Add(player);
-
         db.SaveChanges();
 
         return player;
@@ -83,6 +82,4 @@ internal class Program
           ["Tamagotchi"] = new TamagotchiView(router, player),
           ["Battle"] = new BattleView(router, player),
       };
-
-
 }

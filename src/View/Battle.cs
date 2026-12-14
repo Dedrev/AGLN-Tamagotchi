@@ -14,20 +14,30 @@ public class BattleView : WindowView
 {
     public Player player;
 
-    public BattleView(ViewRouter viewRouter, Player player) : base()
+    public ViewRouter router;
+
+    public BattleView(ViewRouter viewRouter, Player player)
     {
         this.player = player;
+        this.router = viewRouter;
 
         Model.Tamagotchi enemy = new PunPun();
 
         components = new()
         {
-            drawStats(viewRouter, player),
-            new TextBox(viewRouter, ""),
+            drawStats(),
+            TextBox.createConversationTextbox(viewRouter, ""),
             drawMainMenue(viewRouter, player, enemy),
             new Ascii("Dev", "CoolestGuy.txt")
             {
-                X = Pos.Center(),
+                X = Pos.Center()-30,
+                Y = Pos.Center(),
+                Height = Dim.Auto(),
+                Width = Dim.Auto(),
+            },
+            new Ascii("Dev", "CoolestGuy.txt")
+            {
+                X = Pos.Center()+30,
                 Y = Pos.Center(),
                 Height = Dim.Auto(),
                 Width = Dim.Auto(),
@@ -38,12 +48,48 @@ public class BattleView : WindowView
             this.Add(component);
     }
 
-    public static View drawStats(Window window, Player player)
+    override
+    public bool update()
     {
-        return Stats.createStandardStats(window, player);
+        if ((player.activeTamagotchi.passiveEffects & State.PassiveEffect.Dead) != 0)
+        {
+            initiateDeathResponse();
+            return false;
+        }
+        return true;
     }
 
-    public static View drawInventory(ViewRouter router, Player player, View parent)
+    public void initiateDeathResponse()
+    {
+        router.RemoveAll();
+        router.rerenderComponent(TextBox.createConversationTextbox(router, "Was zum Fick???\n Warum holst du ein Totes Tier mit zum Kampf.\nVergiss es ich keampfe nich gegen so einen Soziopathen.\n(Wiederbelebungsmittel wurde fallengelassen)"), 1);
+        Button item = new()
+        {
+            Text = new Ascii("Items", "Pie").Text,
+            X = Pos.Center(),
+            Y = Pos.Center(),
+            Height = Dim.Auto(),
+            Width = Dim.Auto(),
+        };
+        item.Accepted += (_, _) =>
+        {
+            router.renderRoute("Tamagotchi");
+            Item item = player.items.Find(p => p is Revive);
+            if (item != null)
+            {
+                return;
+            }
+            player.items.Add(new Revive());
+        };
+        router.Add(item);
+    }
+
+    public View drawStats()
+    {
+        return Stats.createStandardStats(router, player);
+    }
+
+    public View drawInventory(View parent)
     {
         List<Button> buttons = new();
         foreach (Item item in player.items!)
@@ -63,7 +109,7 @@ public class BattleView : WindowView
             button.Accepted += (_, _) =>
             {
                 item.useItem(player);
-                router.rerenderComponent(drawStats(router, player), 0);
+                router.rerenderComponent(drawStats(), 0);
             };
             buttons.Add(button);
         }
@@ -71,7 +117,7 @@ public class BattleView : WindowView
         return InventoryBox.createStandardInventory(router, buttons.ToArray(), parent);
     }
 
-    public static View drawMainMenue(ViewRouter router, Player player, Model.Tamagotchi enemy)
+    public View drawMainMenue(ViewRouter router, Player player, Model.Tamagotchi enemy)
     {
         Button attackButton = new()
         {
@@ -98,7 +144,7 @@ public class BattleView : WindowView
         inventoryButton.Accepted += (_, _) =>
         {
             inventoryButton.Enabled = false;
-            View invent = drawInventory(router, player, inventoryButton);
+            View invent = drawInventory(inventoryButton);
             router.Add(invent);
         };
         Button sleepButton = new()
@@ -112,7 +158,7 @@ public class BattleView : WindowView
         sleepButton.Accepted += (_, _) =>
         {
             player.activeTamagotchi.sleep();
-            router.rerenderComponent(drawStats(router, player), 0);
+            router.rerenderComponent(drawStats(), 0);
         };
 
         Button[] buttons = { attackButton, inventoryButton, sleepButton };

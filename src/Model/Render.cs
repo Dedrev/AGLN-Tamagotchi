@@ -21,7 +21,10 @@ public class Render : Window
     public void renderWindowView(WindowView view)
     {
         this.RemoveAll();
+        if (!view.update())
+            return;
         view.SetNeedsLayout();
+        view.SetNeedsDraw();
         this.Add(view);
         this.SetNeedsLayout();
         this.SetNeedsDraw();

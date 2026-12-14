@@ -27,8 +27,27 @@ public class Item
         {
             count--;
         }
+    }
+}
 
+public class Revive : Item
+{
+    public Revive()
+    {
+        this.name = "Wiederbelebungsmittel";
+        this.itemType = ItemType.Consumable;
+        this.cooldown = 0;
+    }
 
+    override
+    protected void effect(Player player)
+    {
+        player.activeTamagotchi.health = 100;
+        player.activeTamagotchi.sleepyness = 0;
+        player.activeTamagotchi.hunger = 0;
+        player.activeTamagotchi.drunkness = 0;
+        player.activeTamagotchi.sadness = 100;
+        player.activeTamagotchi.checkStates();
     }
 }
 
@@ -56,7 +75,7 @@ public class Belt : Item
     public Belt()
     {
         this.name = "Belt";
-        this.itemType = ItemType.Consumable;
+        this.itemType = ItemType.Accessory;
         this.cooldown = 0;
     }
 
@@ -71,7 +90,7 @@ public class AnimeFigure : Item
 {
     public AnimeFigure()
     {
-        this.name = "Belt";
+        this.name = "Anime Fiure";
         this.itemType = ItemType.Consumable;
         this.cooldown = 0;
     }
@@ -80,6 +99,35 @@ public class AnimeFigure : Item
     protected void effect(Player player)
     {
         player.activeTamagotchi.play(50);
+    }
+}
+
+public class Dirt : Item
+{
+    public Dirt()
+    {
+        this.name = "Dirt";
+        this.itemType = ItemType.Consumable;
+        this.count = 1;
+        this.cooldown = 0;
+    }
+
+    override
+    protected void effect(Player player)
+    {
+        player.activeTamagotchi.eat(20);
+        player.activeTamagotchi.play(-40);
+        this.count += 1;
+    }
+}
+
+public class Alcohol : Item
+{
+    public Alcohol()
+    {
+        this.name = "Alkohol";
+        this.itemType = ItemType.Consumable | ItemType.Fight;
+        this.cooldown = 3;
     }
 }
 
@@ -96,6 +144,7 @@ public class Crack : Item
       protected void effect(Player player)
     {
         player.activeTamagotchi.eat(-10);
+        player.activeTamagotchi.health -= 20;
         player.activeTamagotchi.happiness = 100;
     }
 }
