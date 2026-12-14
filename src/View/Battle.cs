@@ -3,7 +3,7 @@ using Terminal.Gui.Views;
 using Terminal.Gui.ViewBase;
 
 using AGLN_Tamagotchi.Model;
-using AGLN_Tamagotchi.Tools;
+using AGLN_Tamagotchi.Views.Components.Boxes;
 using AGLN_Tamagotchi.Views.Components;
 
 namespace AGLN_Tamagotchi.Views;
@@ -31,7 +31,7 @@ public class BattleView
 
         View stats = drawStats(window, player);
 
-        View textBox = Boxes.TextBox(window);
+        View textBox = TextBox.createConversationTextbox(window, "test");
 
         View selectBox = drawMainMenue(window, player, punpun);
 
@@ -51,41 +51,13 @@ public class BattleView
             Width = Dim.Auto()
         };
 
-        // TextField nameInput = new()
-        // {
-        //     X = Pos.Right(nameLabel) + 1,
-        //     Y = Pos.Top(nameLabel),
-        //     Width = Dim.Fill(2)
-        // };
-
-        // Label statusLabel = new()
-        // {
-        //     Text = "Enter your name and press Greet.",
-        //     X = 2,
-        //     Y = Pos.Bottom(nameLabel) + 2
-        // };
-        //
-        // Button greetButton = new()
-        // {
-        //     Text = "Greet",
-        //     X = Pos.Center(),
-        //     Y = Pos.Bottom(statusLabel),
-        // };
-        //
-        // greetButton.Accepted += (_, _) =>
-        // {
-        //     string name = string.IsNullOrWhiteSpace(nameInput.Text) ? "developer" : nameInput.Text;
-        //     statusLabel.Text = $"Hello, {name}!";
-        // };
-
-        // window.Add(nameLabel, nameInput, statusLabel, greetButton);
         window.Add(ascii, textBox, selectBox, stats, asciiEnemy);
         return window;
     }
 
     public static View drawStats(Window window, Player player)
     {
-        return Boxes.Stats(window, player);
+        return new Stats(window, player);
     }
 
     public static View drawInventory(Window window, Player player)
@@ -116,9 +88,7 @@ public class BattleView
             };
             buttons.Add(button);
         }
-        View Inventory = Boxes.Inventory(window, buttons.ToArray());
-
-        return Inventory;
+        return InventoryBox.createStandardInventory(window, buttons.ToArray());
     }
 
     public static View drawMainMenue(Window window, Player player, Model.Tamagotchi enemy)
@@ -156,7 +126,7 @@ public class BattleView
 
         Button[] buttons = { attackButton, inventoryButton };
 
-        return Boxes.SelectBox(window, buttons);
+        return SelectBox.createStdSelectBox(window, buttons);
     }
 
     public static View drawAttackMenue(Window window, Player player, Model.Tamagotchi enemy)
@@ -188,6 +158,6 @@ public class BattleView
             buttons.Add(button);
         }
 
-        return Boxes.SelectBox(window, buttons.ToArray());
+        return SelectBox.createStdSelectBox(window, buttons.ToArray());
     }
 }

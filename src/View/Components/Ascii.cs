@@ -1,5 +1,5 @@
 using Terminal.Gui.Views;
-namespace AGLN_Tamagotchi.Tools;
+namespace AGLN_Tamagotchi.Views.Components;
 
 public class Ascii : Label
 {

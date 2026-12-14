@@ -172,3 +172,52 @@
    at Terminal.Gui.App.ApplicationImpl.Run(IRunnable runnable, Func`2 errorHandler)
    at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 23
 
+[MainCatch] System.ArgumentException: Format of the initialization string does not conform to specification starting at index 0.
+   at System.Data.Common.DbConnectionOptions.GetKeyValuePair(String connectionString, Int32 currentPosition, StringBuilder buffer, Boolean useOdbcRules, String& keyname, String& keyvalue)
+   at System.Data.Common.DbConnectionOptions.ParseInternal(Dictionary`2 parsetable, String connectionString, Boolean buildChain, Dictionary`2 synonyms, Boolean firstKey)
+   at System.Data.Common.DbConnectionOptions..ctor(String connectionString, Dictionary`2 synonyms, Boolean useOdbcRules)
+   at System.Data.Common.DbConnectionStringBuilder.set_ConnectionString(String value)
+   at Microsoft.Data.Sqlite.SqliteConnectionStringBuilder..ctor(String connectionString)
+   at Microsoft.EntityFrameworkCore.Sqlite.Storage.Internal.SqliteDatabaseCreator.Exists()
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.Migrate(String targetMigration)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.Migrate(DatabaseFacade databaseFacade)
+   at Program.initDatabase() in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 53
+   at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 18
+
+[MainCatch] System.ArgumentException: Format of the initialization string does not conform to specification starting at index 0.
+   at System.Data.Common.DbConnectionOptions.GetKeyValuePair(String connectionString, Int32 currentPosition, StringBuilder buffer, Boolean useOdbcRules, String& keyname, String& keyvalue)
+   at System.Data.Common.DbConnectionOptions.ParseInternal(Dictionary`2 parsetable, String connectionString, Boolean buildChain, Dictionary`2 synonyms, Boolean firstKey)
+   at System.Data.Common.DbConnectionOptions..ctor(String connectionString, Dictionary`2 synonyms, Boolean useOdbcRules)
+   at System.Data.Common.DbConnectionStringBuilder.set_ConnectionString(String value)
+   at Microsoft.Data.Sqlite.SqliteConnectionStringBuilder..ctor(String connectionString)
+   at Microsoft.EntityFrameworkCore.Sqlite.Storage.Internal.SqliteDatabaseCreator.Exists()
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.Migrate(String targetMigration)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.Migrate(DatabaseFacade databaseFacade)
+   at Program.initDatabase() in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 55
+   at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 18
+
+[MainCatch] System.ArgumentException: Format of the initialization string does not conform to specification starting at index 0.
+   at System.Data.Common.DbConnectionOptions.GetKeyValuePair(String connectionString, Int32 currentPosition, StringBuilder buffer, Boolean useOdbcRules, String& keyname, String& keyvalue)
+   at System.Data.Common.DbConnectionOptions.ParseInternal(Dictionary`2 parsetable, String connectionString, Boolean buildChain, Dictionary`2 synonyms, Boolean firstKey)
+   at System.Data.Common.DbConnectionOptions..ctor(String connectionString, Dictionary`2 synonyms, Boolean useOdbcRules)
+   at System.Data.Common.DbConnectionStringBuilder.set_ConnectionString(String value)
+   at Microsoft.Data.Sqlite.SqliteConnectionStringBuilder..ctor(String connectionString)
+   at Microsoft.EntityFrameworkCore.Sqlite.Storage.Internal.SqliteDatabaseCreator.Exists()
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.Migrate(String targetMigration)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.Migrate(DatabaseFacade databaseFacade)
+   at Program.initDatabase() in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 55
+   at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 18
+
+[MainCatch] Terminal.Gui.ViewBase.LayoutException: ComputedLayout for "Window(Window){X=0,Y=0,Width=277,Height=80}": "Window(("Greeting App (Esc to quit)")){X=0,Y=0,Width=0,Height=0}" linked with "SelectBox(SelectBox){X=0,Y=0,Width=0,Height=0}" was not found. Did you forget to add it to Window(Window){X=0,Y=0,Width=277,Height=80}?
+   at Terminal.Gui.ViewBase.View.TopologicalSort(View superView, IEnumerable`1 nodes, ICollection`1 edges)
+   at Terminal.Gui.ViewBase.View.LayoutSubViews()
+   at Terminal.Gui.ViewBase.View.Layout(Size contentSize)
+   at Terminal.Gui.ViewBase.View.LayoutSubViews()
+   at Terminal.Gui.ViewBase.View.Layout(Size contentSize)
+   at Terminal.Gui.ViewBase.View.Layout()
+   at Terminal.Gui.ViewBase.View.EndInit()
+   at Terminal.Gui.Views.Runnable.RaiseIsRunningChangedEvent(Boolean newIsRunning)
+   at Terminal.Gui.App.ApplicationImpl.Begin(IRunnable runnable)
+   at Terminal.Gui.App.ApplicationImpl.Run(IRunnable runnable, Func`2 errorHandler)
+   at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 31
+

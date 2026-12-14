@@ -5,23 +5,15 @@ using Terminal.Gui.Drawing;
 using Terminal.Gui.Input;
 using AGLN_Tamagotchi.Model;
 
-namespace AGLN_Tamagotchi.Views.Components;
+namespace AGLN_Tamagotchi.Views.Components.Boxes;
 
-public class Boxes
+public class Stats : View
 {
-    public static View Stats(Window window, Player player)
+    public Stats(Window window, Player player)
     {
-        View view = new()
-        {
-            X = 2,
-            Y = 2,
-            Width = 30,
-            Height = 30,
-            CanFocus = true,
-        };
 
-        view.Border.LineStyle = LineStyle.Double;
-        view.Border.Thickness = new Thickness(2);
+        this.Border.LineStyle = LineStyle.Double;
+        this.Border.Thickness = new Thickness(2);
 
         Label title = new()
         {
@@ -33,23 +25,34 @@ public class Boxes
 
         Label Stats = new()
         {
-            X = Pos.Left(view),
+            X = Pos.Left(this),
             Y = 2,
             CanFocus = false,
             Text =
               $"Name: {player.tamagotchi.name}\nLeben: {player.tamagotchi.health}\nHunger: {player.tamagotchi.hunger}\n",
         };
         ;
-        view.Add(title, Stats);
+        this.Add(title, Stats);
 
-        return view;
+    }
+
+    public static Stats createStandardStats(Window window, Player player)
+    {
+        return new(window, player)
+        {
+            X = 2,
+            Y = 2,
+            Width = 30,
+            Height = 30,
+            CanFocus = true,
+        };
     }
 }
 
-public class Inventory : View
+public class InventoryBox : View
 {
 
-    public Inventory(Window window, Button[] buttons, int margin = 2)
+    public InventoryBox(Window window, Button[] buttons, int margin = 2)
     {
         this.Border.LineStyle = LineStyle.Double;
         this.Border.Thickness = new Thickness(2);
@@ -105,7 +108,7 @@ public class Inventory : View
         this.Add(escape, title);
     }
 
-    public static Inventory createStandardInventory(Window window, Button[] buttons, int margin = 2)
+    public static InventoryBox createStandardInventory(Window window, Button[] buttons, int margin = 2)
     {
         return new(window, buttons, margin)
         {

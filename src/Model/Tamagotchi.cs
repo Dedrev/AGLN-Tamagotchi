@@ -57,16 +57,16 @@ public class Tamagotchi
 
     }
 
-    public AttackSuccess damage(Attack attack)
+    public ActionSuccess damage(Attack attack)
     {
         float critChance = (Random.Shared.NextSingle() > (0.03 * this.luck)) ? 1f : 0f;
         float critDamage = critChance * attack.damage * 0.4f;
         float relDamage = attack.damage * TypeChart.ElementEffectivness(attack.elementType, this.elementType) + critDamage;
         this.health -= health;
-        return critChance == 0f ? AttackSuccess.Critical : AttackSuccess.Hit;
+        return critChance == 0f ? ActionSuccess.CriticalSuccess : ActionSuccess.Success;
     }
 
-    public AttackSuccess attack(Tamagotchi tamagotchi, Attack attack)
+    public ActionSuccess attack(Tamagotchi tamagotchi, Attack attack)
     {
 
         this.sleepyness += 2;
@@ -83,15 +83,14 @@ public class Tamagotchi
         if (selfHurting > 0 && randVal < 0.1 * BitOperations.PopCount((uint)selfHurting))
         {
             this.damage(attack);
-            return AttackSuccess.SelfHurting;
+            return ActionSuccess.CriticalFailure;
         }
         if (incap > 0 && randVal < 0.1)
         {
-            return AttackSuccess.Missed;
+            return ActionSuccess.Failure;
         }
 
-        tamagotchi.damage(attack);
-        return AttackSuccess.Hit;
+        return tamagotchi.damage(attack);
     }
 }
 

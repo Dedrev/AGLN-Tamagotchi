@@ -3,6 +3,7 @@ using Terminal.Gui.App;
 using Terminal.Gui.ViewBase;
 using Terminal.Gui.Views;
 
+using AGLN_Tamagotchi.Model;
 using AGLN_Tamagotchi.Data;
 using AGLN_Tamagotchi.Views;
 using Microsoft.Data.Sqlite;
@@ -18,7 +19,14 @@ internal class Program
             using IApplication app = Application.Create();
             app.Init();
 
-            Window window = TamagotchiView.render();
+            Player player = new()
+            {
+                items = new List<Item> { new Pizza(), new Crack() },
+                tamagotchi = new PunPun()
+            };
+
+            Window window = new();
+            window.Add(new TamagotchiView(player));
 
             app.Run(window);
         }
@@ -31,14 +39,8 @@ internal class Program
     // Migrates Migrations and Creates DatabaseConnection Handler
     private static AppDbContext initDatabase()
     {
-        var dataDir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "AGLN-Tamagotchi"
-        );
-        Directory.CreateDirectory(dataDir);
-
         var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseSqlite("tamagotchi.db")
+            .UseSqlite("Data Source=tamagotchi.db")
             .Options;
 
         AppDbContext db = new AppDbContext(options);
