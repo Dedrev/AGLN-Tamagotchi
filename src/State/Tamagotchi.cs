@@ -3,15 +3,20 @@ namespace AGLN_Tamagotchi.State;
 [Flags]
 public enum PassiveEffect
 {
+    // im pretty smarty panty
     None = 0,
-    Burning = 0b1,
-    Poisonen = 1 << 2,
-    Frozen = 1 << 3,
-    Bleeding = 1 << 4,
-    Malnourisht = 1 << 5,
-    Confused = 1 << 6,
-    Horny = 1 << 7,
-    High = 1 << 8,
+    Dead = 0b1,
+    Unconscouis = 1 << 2,
+    Burning = 1 << 3,
+    Poisonen = 1 << 4,
+    Frozen = 1 << 5,
+    Bleeding = 1 << 6,
+    Malnourisht = 1 << 7,
+    Confused = 1 << 8,
+    Horny = 1 << 9,
+    High = 1 << 10,
+    Sluggish = 1 << 11,
+    Deppressed = 1 << 12,
 }
 
 public enum ElementType
@@ -76,9 +81,10 @@ public enum SpecialTraits
     Welt,
 }
 
+[Flags]
 public enum ItemType
 {
-    Consumable,
-    Accessory,
-    FightConsumable,
+    Fight = 0b1,
+    Accessory = 1 << 2,
+    Consumable = 1 << 3,
 }

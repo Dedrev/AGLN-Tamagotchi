@@ -9,9 +9,21 @@ public class Item
     public ItemType itemType;
     public uint cooldown;
     public uint buffTime;
+    public uint count;
 
-    public virtual void useItem(Player player)
-    { }
+    protected virtual void effect(Player player)
+    {
+
+    }
+
+    public void useItem(Player player)
+    {
+        effect(player);
+        if ((itemType & ItemType.Consumable) > 0)
+        {
+            count--;
+        }
+    }
 }
 
 
@@ -25,11 +37,43 @@ public class Pizza : Item
     }
 
     override
-    public void useItem(Player player)
+    protected void effect(Player player)
     {
         player.tamagotchi.hunger += 30;
     }
 
+}
+
+public class Belt : Item
+{
+    public Belt()
+    {
+        this.name = "Belt";
+        this.itemType = ItemType.Consumable;
+        this.cooldown = 0;
+    }
+
+    override
+    protected void effect(Player player)
+    {
+        player.tamagotchi.fun += 30;
+    }
+}
+
+public class Belt : Item
+{
+    public Belt()
+    {
+        this.name = "Belt";
+        this.itemType = ItemType.Consumable;
+        this.cooldown = 0;
+    }
+
+    override
+    protected void effect(Player player)
+    {
+        player.tamagotchi.fun += 30;
+    }
 }
 
 public class Crack : Item
@@ -37,7 +81,7 @@ public class Crack : Item
     public Crack()
     {
         this.name = "Crack";
-        this.itemType = ItemType.FightConsumable;
+        this.itemType = ItemType.Consumable | ItemType.Fight;
         this.cooldown = 3;
     }
 }

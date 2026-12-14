@@ -10,7 +10,6 @@ public class Tamagotchi
     public float hunger = 0;
     public float health = 100;
     public float drunkness = 0;
-    public float fun = 100;
     public float sleepyness = 0;
 
     public uint level = 1;
@@ -23,20 +22,18 @@ public class Tamagotchi
     float elementalDefense = 1;
 
     // Emotional tendencies
-    float happines = 1;
-    float sadness = 1;
-    float bridfull = 1;
-    float slothfull = 1;
-
-    bool unconscouis = false;
-    bool dead = false;
+    float happiness = 100;
+    float sadness = 0;
+    float bridfull = 50;
+    float slothfull = 50;
 
     public Attack[] attacks = new Attack[4];
 
     PassiveEffect passiveEffects;
     ElementType elementType;
 
-    void updateStats()
+    // ngl pretty op
+    void updatePassiveDamage()
     {
         health -=
           0.5f *
@@ -54,7 +51,50 @@ public class Tamagotchi
            // Bug
            ((passiveEffects & PassiveEffect.Bleeding) != 0 ?
            TypeChart.ElementEffectivness(ElementType.Bug, elementType) : 1f);
+    }
 
+    void checkStates()
+    {
+        // State Checks 
+        // Hunger 
+        if (hunger > 100)
+            passiveEffects |= PassiveEffect.Unconscouis;
+        else if (hunger > 200)
+            passiveEffects |= PassiveEffect.Dead;
+        else if (hunger <= 0)
+            passiveEffects |= PassiveEffect.Malnourisht;
+        else if (hunger < -50)
+            passiveEffects |= PassiveEffect.Dead;
+
+        //Sleepyness
+        if (sleepyness > 100)
+            passiveEffects |= PassiveEffect.Sluggish;
+        else
+            passiveEffects |= ~PassiveEffect.Sluggish;
+
+        if (happiness == 0)
+            passiveEffects |= PassiveEffect.Deppressed;
+        else
+            passiveEffects |= ~PassiveEffect.Deppressed;
+
+    }
+
+    public void eat(float filling)
+    {
+        this.hunger += filling;
+
+    }
+
+    public void play(float fullfilling)
+    {
+        this.happiness += fullfilling;
+        if (this.happiness > 100)
+            this.happiness = 100;
+    }
+
+    public void sleep()
+    {
+        this.sleepyness -= 30;
     }
 
     public ActionSuccess damage(Attack attack)
@@ -96,13 +136,6 @@ public class Tamagotchi
 
 public class PunPun : Tamagotchi
 {
-    public string? name = "PunPun";
-    public float hunger = 0;
-    public float health = 100;
-    public float drunkness = 0;
-
-    public uint level = 1;
-
     // BattleStats
     float luck = 1;
     float strength = 1;
@@ -121,6 +154,8 @@ public class PunPun : Tamagotchi
 
     public PunPun()
     {
+
+        this.name = "PunPun";
         this.attacks = new Attack[]{
           new Attack(),
           new Attack(),
@@ -128,5 +163,4 @@ public class PunPun : Tamagotchi
           new Attack(),
         };
     }
-
 }

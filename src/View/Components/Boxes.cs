@@ -43,7 +43,7 @@ public class Stats : View
             X = 2,
             Y = 2,
             Width = 30,
-            Height = 30,
+            Height = Dim.Auto(),
             CanFocus = true,
         };
     }

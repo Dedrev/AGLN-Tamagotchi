@@ -32,7 +32,7 @@ public class TamagotchiView : WindowView
 
     public static View drawStats(Window window, Player player)
     {
-        return new Stats(window, player);
+        return Stats.createStandardStats(window, player);
     }
 
     public static View drawInventory(Window window, Player player)
