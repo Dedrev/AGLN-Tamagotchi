@@ -39,7 +39,8 @@ public class Pizza : Item
     override
     protected void effect(Player player)
     {
-        player.tamagotchi.hunger += 30;
+        player.tamagotchi.eat(40);
+        File.WriteAllText("test.log", player.tamagotchi.hunger.ToString());
     }
 
 }
@@ -56,13 +57,13 @@ public class Belt : Item
     override
     protected void effect(Player player)
     {
-        player.tamagotchi.fun += 30;
+        player.tamagotchi.play(67);
     }
 }
 
-public class Belt : Item
+public class AnimeFigure : Item
 {
-    public Belt()
+    public AnimeFigure()
     {
         this.name = "Belt";
         this.itemType = ItemType.Consumable;
@@ -72,7 +73,7 @@ public class Belt : Item
     override
     protected void effect(Player player)
     {
-        player.tamagotchi.fun += 30;
+        player.tamagotchi.play(50);
     }
 }
 

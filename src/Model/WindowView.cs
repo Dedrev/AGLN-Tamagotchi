@@ -5,6 +5,8 @@ namespace AGLN_Tamagotchi.Model;
 
 public class WindowView : View
 {
+
+    public List<View> components = new();
     public WindowView()
     {
         this.Title = "Another Test";

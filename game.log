@@ -1,1 +1,23 @@
 
+[MainCatch] System.NullReferenceException: Object reference not set to an instance of an object.
+   at AGLN_Tamagotchi.Views.TamagotchiView.<>c__DisplayClass3_1.<drawInventory>b__0(Object _, CommandEventArgs _) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/src/View/Tamagotchi.cs:line 69
+   at Terminal.Gui.ViewBase.View.RaiseAccepted(ICommandContext ctx)
+   at Terminal.Gui.ViewBase.View.DefaultAcceptHandler(ICommandContext ctx)
+   at Terminal.Gui.ViewBase.View.InvokeCommand(Command command, ICommandContext ctx)
+   at Terminal.Gui.ViewBase.View.InvokeCommand(Command command, ICommandBinding binding)
+   at Terminal.Gui.ViewBase.View.InvokeCommands(Command[] commands, ICommandBinding binding)
+   at Terminal.Gui.ViewBase.View.InvokeCommandsBoundToMouse(Mouse mouseEventArgs)
+   at Terminal.Gui.ViewBase.View.RaiseCommandsBoundToButtonFlags(Mouse args)
+   at Terminal.Gui.ViewBase.View.NewMouseEvent(Mouse mouse)
+   at Terminal.Gui.App.ApplicationMouse.HandleMouseGrab(View deepestViewUnderMouse, Mouse mouse)
+   at Terminal.Gui.App.ApplicationMouse.RaiseMouseEvent(Mouse mouseEvent)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.<.ctor>b__20_0(Object _, Mouse mouse)
+   at Terminal.Gui.Drivers.AnsiResponseParserBase.HandleHeldContent()
+   at Terminal.Gui.Drivers.AnsiResponseParserBase.ProcessInputBaseImpl(Func`2 getCharAtIndex, Func`2 getObjectAtIndex, Action`1 appendOutput, Int32 inputLength, List`1 pendingPastes)
+   at Terminal.Gui.Drivers.InputProcessorImpl`1.ProcessQueue()
+   at Terminal.Gui.App.ApplicationMainLoop`1.IterationImpl()
+   at Terminal.Gui.App.MainLoopCoordinator`1.RunIteration()
+   at Terminal.Gui.App.ApplicationImpl.RunLoop(IRunnable runnable, Func`2 errorHandler)
+   at Terminal.Gui.App.ApplicationImpl.Run(IRunnable runnable, Func`2 errorHandler)
+   at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 42
+

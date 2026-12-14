@@ -22,10 +22,10 @@ public class Tamagotchi
     float elementalDefense = 1;
 
     // Emotional tendencies
-    float happiness = 100;
-    float sadness = 0;
-    float bridfull = 50;
-    float slothfull = 50;
+    public float happiness = 100;
+    public float sadness = 0;
+    public float bridfull = 50;
+    public float slothfull = 50;
 
     public Attack[] attacks = new Attack[4];
 
@@ -65,23 +65,32 @@ public class Tamagotchi
             passiveEffects |= PassiveEffect.Malnourisht;
         else if (hunger < -50)
             passiveEffects |= PassiveEffect.Dead;
+        else
+            passiveEffects &= ~(PassiveEffect.Unconscouis | PassiveEffect.Malnourisht);
 
-        //Sleepyness
+        // Sleepyness
         if (sleepyness > 100)
             passiveEffects |= PassiveEffect.Sluggish;
+        else if (sleepyness > 200)
+            passiveEffects |= PassiveEffect.Unconscouis;
         else
-            passiveEffects |= ~PassiveEffect.Sluggish;
-
+            passiveEffects &= ~(PassiveEffect.Sluggish | PassiveEffect.Unconscouis);
+        // Happiness
         if (happiness == 0)
             passiveEffects |= PassiveEffect.Deppressed;
         else
-            passiveEffects |= ~PassiveEffect.Deppressed;
+            passiveEffects &= ~PassiveEffect.Deppressed;
+
+
+        // Death State
+        if (health == 0)
+            passiveEffects |= PassiveEffect.Dead;
 
     }
 
     public void eat(float filling)
     {
-        this.hunger += filling;
+        this.hunger -= filling;
 
     }
 
@@ -156,6 +165,7 @@ public class PunPun : Tamagotchi
     {
 
         this.name = "PunPun";
+        this.hunger = 50;
         this.attacks = new Attack[]{
           new Attack(),
           new Attack(),

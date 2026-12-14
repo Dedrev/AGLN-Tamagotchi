@@ -12,10 +12,25 @@ public class ViewRouter : Render
 {
     public Dictionary<string, WindowView> windows = new();
 
+    public string? current;
+
     public ViewRouter(AppDbContext dbContext) : base(dbContext) { }
 
     public void renderRoute(string route)
     {
+        this.current = route;
         this.renderWindowView(windows[route]);
+    }
+
+    public WindowView? getCurrentView()
+    {
+        return current != null ? this.windows[current] : null;
+    }
+
+    public void rerenderComponent(View component, int index)
+    {
+        this.Remove(getCurrentView().components[index]);
+        this.Add(component);
+        getCurrentView().components[index] = component;
     }
 }

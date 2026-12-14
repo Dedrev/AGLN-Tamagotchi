@@ -18,16 +18,22 @@ public class TamagotchiView : WindowView
     {
         this.player = player;
 
-        this.Add(drawStats(viewRouter, player));
-        this.Add(new TextBox(viewRouter, this.Text));
-        this.Add(drawMainMenue(viewRouter, player));
-        this.Add(new Ascii("Dev", "CoolestGuy.txt")
+        components = new()
         {
-            X = Pos.Center(),
-            Y = Pos.Center(),
-            Height = Dim.Auto(),
-            Width = Dim.Auto()
-        });
+            drawStats(viewRouter, player),
+            new TextBox(viewRouter, ""),
+            drawMainMenue(viewRouter, player),
+            new Ascii("Dev", "CoolestGuy.txt")
+            {
+                X = Pos.Center(),
+                Y = Pos.Center(),
+                Height = Dim.Auto(),
+                Width = Dim.Auto(),
+            },
+        };
+
+        foreach (View component in components)
+            this.Add(component);
     }
 
     public static View drawStats(Window window, Player player)
@@ -35,7 +41,7 @@ public class TamagotchiView : WindowView
         return Stats.createStandardStats(window, player);
     }
 
-    public static View drawInventory(Window window, Player player)
+    public static View drawInventory(ViewRouter router, Player player)
     {
         List<Button> buttons = new();
         foreach (Item item in player.items!)
@@ -52,21 +58,15 @@ public class TamagotchiView : WindowView
             button.Accepted += (_, _) =>
             {
                 item.useItem(player);
-                window.Add(new Label
-                {
-                    Title = player.tamagotchi!.hunger.ToString(),
-                    X = 0,
-                    Y = Pos.Center(),
-                    Height = Dim.Auto(),
-                    Width = Dim.Auto()
-                });
+
+                router.rerenderComponent(drawStats(router, player), 0);
             };
             buttons.Add(button);
         }
-        return InventoryBox.createStandardInventory(window, buttons.ToArray());
+        return InventoryBox.createStandardInventory(router, buttons.ToArray());
     }
 
-    public static View drawMainMenue(Window window, Player player)
+    public static View drawMainMenue(ViewRouter router, Player player)
     {
         Button playButton = new()
         {
@@ -95,8 +95,8 @@ public class TamagotchiView : WindowView
         };
         inventoryButton.Accepted += (_, _) =>
         {
-            View invent = drawInventory(window, player);
-            window.Add(invent);
+            View invent = drawInventory(router, player);
+            router.Add(invent);
         };
         Button sleepButton = new()
         {
@@ -109,6 +109,6 @@ public class TamagotchiView : WindowView
 
         Button[] buttons = { feedButton, inventoryButton, sleepButton };
 
-        return SelectBox.createStdSelectBox(window, buttons);
+        return SelectBox.createStdSelectBox(router, buttons);
     }
 }
