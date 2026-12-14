@@ -15,7 +15,7 @@ public class Render : Window
     {
         this.db = db;
         // Borders allready there.
-        this.Border.LineStyle = Terminal.Gui.Drawing.LineStyle.Dotted;
+        this.Border.LineStyle = Terminal.Gui.Drawing.LineStyle.Heavy;
     }
 
     public void renderWindowView(WindowView view)

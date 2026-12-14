@@ -85,4 +85,11 @@ public class Crack : Item
         this.itemType = ItemType.Consumable | ItemType.Fight;
         this.cooldown = 3;
     }
+
+    override
+      protected void effect(Player player)
+    {
+        player.tamagotchi.eat(-10);
+        player.tamagotchi.happiness = 100;
+    }
 }

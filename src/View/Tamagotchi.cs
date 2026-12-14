@@ -41,7 +41,7 @@ public class TamagotchiView : WindowView
         return Stats.createStandardStats(window, player);
     }
 
-    public static View drawInventory(ViewRouter router, Player player)
+    public static View drawInventory(ViewRouter router, Player player, View parent)
     {
         List<Button> buttons = new();
         foreach (Item item in player.items!)
@@ -58,12 +58,12 @@ public class TamagotchiView : WindowView
             button.Accepted += (_, _) =>
             {
                 item.useItem(player);
-
                 router.rerenderComponent(drawStats(router, player), 0);
             };
             buttons.Add(button);
         }
-        return InventoryBox.createStandardInventory(router, buttons.ToArray());
+
+        return InventoryBox.createStandardInventory(router, buttons.ToArray(), parent);
     }
 
     public static View drawMainMenue(ViewRouter router, Player player)
@@ -71,15 +71,6 @@ public class TamagotchiView : WindowView
         Button playButton = new()
         {
             Title = "Keampfen",
-            X = Pos.Center(),
-            Y = Pos.Center(),
-            Height = Dim.Auto(),
-            Width = Dim.Auto()
-        };
-
-        Button feedButton = new()
-        {
-            Title = "Fuettern",
             X = Pos.Center(),
             Y = Pos.Center(),
             Height = Dim.Auto(),
@@ -95,7 +86,8 @@ public class TamagotchiView : WindowView
         };
         inventoryButton.Accepted += (_, _) =>
         {
-            View invent = drawInventory(router, player);
+            inventoryButton.Enabled = false;
+            View invent = drawInventory(router, player, inventoryButton);
             router.Add(invent);
         };
         Button sleepButton = new()
@@ -106,8 +98,12 @@ public class TamagotchiView : WindowView
             Height = Dim.Auto(),
             Width = Dim.Auto()
         };
+        sleepButton.Accepted += (_, _) =>
+        {
+            player.tamagotchi.sleep();
+        };
 
-        Button[] buttons = { feedButton, inventoryButton, sleepButton };
+        Button[] buttons = { playButton, inventoryButton, sleepButton };
 
         return SelectBox.createStdSelectBox(router, buttons);
     }

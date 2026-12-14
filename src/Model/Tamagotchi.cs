@@ -6,7 +6,7 @@ namespace AGLN_Tamagotchi.Model;
 
 public class Tamagotchi
 {
-    public string? name;
+    public string name = "ERROR";
     public float hunger = 0;
     public float health = 100;
     public float drunkness = 0;

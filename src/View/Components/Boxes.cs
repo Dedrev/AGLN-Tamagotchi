@@ -23,15 +23,30 @@ public class Stats : View
             Text = $"Tamagotchi | Level: {player.tamagotchi.level}",
         };
 
+        Dictionary<string, string> values = new()
+        {
+            ["Name"] = player.tamagotchi.name,
+            ["Leben"] = player.tamagotchi.health.ToString(),
+            ["Hunger"] = player.tamagotchi.hunger.ToString(),
+            ["Betrunkenheit"] = player.tamagotchi.drunkness.ToString(),
+            ["Muedigkeit"] = player.tamagotchi.sleepyness.ToString(),
+            ["Happiness"] = player.tamagotchi.happiness.ToString(),
+        };
+
+        string stringStats = "";
+
+        foreach (string label in values.Keys)
+        {
+            stringStats += $"{label}: {values[label]}\n";
+        }
+
         Label Stats = new()
         {
             X = Pos.Left(this),
             Y = 2,
             CanFocus = false,
-            Text =
-              $"Name: {player.tamagotchi.name}\nLeben: {player.tamagotchi.health}\nHunger: {player.tamagotchi.hunger}\n",
+            Text = stringStats
         };
-        ;
         this.Add(title, Stats);
 
     }
@@ -41,7 +56,7 @@ public class Stats : View
         return new(window, player)
         {
             X = 2,
-            Y = 2,
+            Y = 0,
             Width = 30,
             Height = Dim.Auto(),
             CanFocus = true,
@@ -52,7 +67,7 @@ public class Stats : View
 public class InventoryBox : View
 {
 
-    public InventoryBox(Window window, Button[] buttons, int margin = 2)
+    public InventoryBox(Window window, Button[] buttons, View parent, int margin = 2)
     {
         this.Border.LineStyle = LineStyle.Double;
         this.Border.Thickness = new Thickness(2);
@@ -103,14 +118,15 @@ public class InventoryBox : View
         escape.Accepted += (_, _) =>
         {
             window.Remove(this);
+            parent.Enabled = true;
         };
 
         this.Add(escape, title);
     }
 
-    public static InventoryBox createStandardInventory(Window window, Button[] buttons, int margin = 2)
+    public static InventoryBox createStandardInventory(Window window, Button[] buttons, View parent, int margin = 2)
     {
-        return new(window, buttons, margin)
+        return new(window, buttons, parent, margin)
         {
             X = Pos.Center(),
             Y = 2,

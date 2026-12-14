@@ -28,7 +28,6 @@ internal class Program
 
             ViewRouter viewRouter = new(db)
             {
-                Title = "Test",
                 X = 0,
                 Y = 0,
                 Width = Dim.Fill(),

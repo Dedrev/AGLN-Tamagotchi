@@ -60,7 +60,7 @@ public class BattleView
         return new Stats(window, player);
     }
 
-    public static View drawInventory(Window window, Player player)
+    public static View drawInventory(Window window, Player player, View parent)
     {
         List<Button> buttons = new();
         foreach (Item item in player.items!)
@@ -88,7 +88,7 @@ public class BattleView
             };
             buttons.Add(button);
         }
-        return InventoryBox.createStandardInventory(window, buttons.ToArray());
+        return InventoryBox.createStandardInventory(window, buttons.ToArray(), parent);
     }
 
     public static View drawMainMenue(Window window, Player player, Model.Tamagotchi enemy)
