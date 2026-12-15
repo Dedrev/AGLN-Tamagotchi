@@ -29,7 +29,7 @@ public class Tamagotchi
     public float pridefull { get; set; } = 50;
     public float slothfull { get; set; } = 50;
 
-    public Attack[] attacks = new Attack[4];
+    public List<Attack> attacks { get; set; } = new();
 
     public PassiveEffect passiveEffects { get; set; }
     public ElementType elementType { get; set; } = ElementType.Normal;
@@ -207,7 +207,7 @@ public class PunPun : Tamagotchi
     {
         this.name = "PunPun";
         this.hunger = 50;
-        this.attacks = new Attack[]{
+        this.attacks = new(){
           new Attack(),
           new Attack(),
           new Attack(),
@@ -230,7 +230,7 @@ public class RandomTamagotchi : Tamagotchi
 
             this.elementType = getRandomType();
 
-            this.attacks = new Attack[]{
+            this.attacks = new(){
               Attack.getRandomAttack(),
               Attack.getRandomAttack(),
               Attack.getRandomAttack(),

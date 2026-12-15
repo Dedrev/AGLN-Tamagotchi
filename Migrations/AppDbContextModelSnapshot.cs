@@ -17,6 +17,35 @@ namespace AGLN_Tamagotchi.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
+            modelBuilder.Entity("AGLN_Tamagotchi.Model.Attack", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("TamagotchiId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<float>("damage")
+                        .HasColumnType("REAL");
+
+                    b.Property<int>("elementType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("usage")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TamagotchiId");
+
+                    b.ToTable("Attack");
+                });
+
             modelBuilder.Entity("AGLN_Tamagotchi.Model.Item", b =>
                 {
                     b.Property<int>("Id")
@@ -114,6 +143,13 @@ namespace AGLN_Tamagotchi.Migrations
                     b.ToTable("Tamagotchi");
                 });
 
+            modelBuilder.Entity("AGLN_Tamagotchi.Model.Attack", b =>
+                {
+                    b.HasOne("AGLN_Tamagotchi.Model.Tamagotchi", null)
+                        .WithMany("attacks")
+                        .HasForeignKey("TamagotchiId");
+                });
+
             modelBuilder.Entity("AGLN_Tamagotchi.Model.Item", b =>
                 {
                     b.HasOne("AGLN_Tamagotchi.Model.Player", null)
@@ -133,6 +169,11 @@ namespace AGLN_Tamagotchi.Migrations
                     b.Navigation("items");
 
                     b.Navigation("tamagotchis");
+                });
+
+            modelBuilder.Entity("AGLN_Tamagotchi.Model.Tamagotchi", b =>
+                {
+                    b.Navigation("attacks");
                 });
 #pragma warning restore 612, 618
         }

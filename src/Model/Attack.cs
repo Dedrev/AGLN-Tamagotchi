@@ -5,6 +5,7 @@ namespace AGLN_Tamagotchi.Model;
 
 public class Attack
 {
+    public int Id { get; set; }
     public string name { get; set; } = "Punch";
     // defines how often a Attack can be used
     public int usage { get; set; } = 20;
