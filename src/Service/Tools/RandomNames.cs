@@ -17,6 +17,19 @@ public static class RandomNames
     "Mallow", "Binx", "Yuzu", "Fluff", "Gizmo"
     };
 
+    public static string GetRandomTamaName()
+    {
+        int rand = Random.Shared.Next(0, TamagotchiNames.Count);
+        return TamagotchiNames[rand];
+    }
+
+    public static ElementType getRandomType()
+    {
+        string[] names = Enum.GetNames<ElementType>();
+        int randInt = Random.Shared.Next(0, names.Length);
+        return Enum.Parse<ElementType>(names[randInt]);
+    }
+
     public static readonly List<(string Name, ElementType Type)> AttackNames =
     [
         // Normal

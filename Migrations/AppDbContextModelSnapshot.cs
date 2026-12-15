@@ -115,6 +115,10 @@ namespace AGLN_Tamagotchi.Migrations
                     b.Property<float>("luck")
                         .HasColumnType("REAL");
 
+                    b.Property<string>("name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("passiveEffects")
                         .HasColumnType("INTEGER");
 

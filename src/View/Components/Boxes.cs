@@ -49,7 +49,6 @@ public class Stats : View
             Text = stringStats
         };
         this.Add(title, Stats);
-
     }
 
     public static Stats createStandardStats(Window window, Model.Tamagotchi tamagotchi)

@@ -8,7 +8,7 @@ public class Tamagotchi
 {
     public int Id { get; set; }
 
-    public string name = "ERROR";
+    public string name { get; set; } = "ERROR";
     public float hunger { get; set; } = 0;
     public float health { get; set; } = 100;
     public float drunkness { get; set; } = 0;
@@ -192,13 +192,6 @@ public class Tamagotchi
     {
         return new();
     }
-
-    public static ElementType getRandomType()
-    {
-        string[] names = Enum.GetNames<ElementType>();
-        int randInt = Random.Shared.Next(0, names.Length);
-        return Enum.Parse<ElementType>(names[randInt]);
-    }
 }
 
 public class PunPun : Tamagotchi
@@ -222,13 +215,15 @@ public class RandomTamagotchi : Tamagotchi
     {
         if (example == null)
         {
+
+            this.name = RandomNames.GetRandomTamaName();
             this.strength += Random.Shared.NextSingle() * 2;
             this.defense += Random.Shared.NextSingle() * 2;
             this.speed += Random.Shared.NextSingle() * 2;
             this.elementalDefense += Random.Shared.NextSingle() * 2;
             this.luck += Random.Shared.NextSingle() * 2;
 
-            this.elementType = getRandomType();
+            this.elementType = RandomNames.getRandomType();
 
             this.attacks = new(){
               Attack.getRandomAttack(),
@@ -236,6 +231,23 @@ public class RandomTamagotchi : Tamagotchi
               Attack.getRandomAttack(),
               Attack.getRandomAttack(),
             };
+            return;
         }
+
+        this.name = RandomNames.GetRandomTamaName();
+        this.strength = example.strength + Random.Shared.NextSingle() * 2;
+        this.defense = example.defense + Random.Shared.NextSingle() * 2;
+        this.speed = example.speed + Random.Shared.NextSingle() * 2;
+        this.elementalDefense = example.elementalDefense + Random.Shared.NextSingle() * 2;
+        this.luck = example.luck + Random.Shared.NextSingle() * 2;
+
+        this.elementType = RandomNames.getRandomType();
+
+        this.attacks = new(){
+              Attack.getRandomAttack(),
+              Attack.getRandomAttack(),
+              Attack.getRandomAttack(),
+              Attack.getRandomAttack(),
+            };
     }
 }

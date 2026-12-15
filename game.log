@@ -105,3 +105,24 @@
    at Program.initSave(AppDbContext db) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 62
    at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 23
 
+[MainCatch] System.InvalidOperationException: An error was generated for warning 'Microsoft.EntityFrameworkCore.Migrations.PendingModelChangesWarning': The model for context 'AppDbContext' has pending changes. Add a new migration before updating the database. See https://aka.ms/efcore-docs-pending-changes. This exception can be suppressed or logged by passing event ID 'RelationalEventId.PendingModelChangesWarning' to the 'ConfigureWarnings' method in 'DbContext.OnConfiguring' or 'AddDbContext'.
+   at Microsoft.EntityFrameworkCore.Diagnostics.EventDefinition`1.Log[TLoggerCategory](IDiagnosticsLogger`1 logger, TParam arg)
+   at Microsoft.EntityFrameworkCore.Diagnostics.RelationalLoggerExtensions.PendingModelChangesWarning(IDiagnosticsLogger`1 diagnostics, Type contextType)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.ValidateMigrations(Boolean useTransaction, String targetMigration)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.Migrate(String targetMigration)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.Migrate(DatabaseFacade databaseFacade)
+   at Program.initDatabase() in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 76
+   at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 19
+
+[MainCatch] Terminal.Gui.ViewBase.LayoutException: ComputedLayout for "": "Stats(Stats){X=2,Y=0,Width=22,Height=12}" linked with "Stats(Stats){X=24,Y=0,Width=22,Height=12}" was not found. Did you forget to add it to ?
+   at Terminal.Gui.ViewBase.View.TopologicalSort(View superView, IEnumerable`1 nodes, ICollection`1 edges)
+   at Terminal.Gui.ViewBase.View.LayoutSubViews()
+   at Terminal.Gui.ViewBase.View.Layout(Size contentSize)
+   at Terminal.Gui.App.ApplicationImpl.LayoutAndDrawCore(Boolean forceRedraw, InlineOutputOperation candidate)
+   at Terminal.Gui.App.ApplicationImpl.LayoutAndDrawGuarded(Boolean forceRedraw)
+   at Terminal.Gui.App.ApplicationMainLoop`1.IterationImpl()
+   at Terminal.Gui.App.MainLoopCoordinator`1.RunIteration()
+   at Terminal.Gui.App.ApplicationImpl.RunLoop(IRunnable runnable, Func`2 errorHandler)
+   at Terminal.Gui.App.ApplicationImpl.Run(IRunnable runnable, Func`2 errorHandler)
+   at Program.Main(String[] args) in /Users/denizhoff/Documents/repos/source/AGLN-Tamagotchi/Program.cs:line 40
+

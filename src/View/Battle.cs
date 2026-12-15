@@ -25,12 +25,12 @@ public class BattleView : WindowView
         this.router = viewRouter;
 
         View playerStats = drawStats(this.player.activeTamagotchi);
-        View enemyStats = Stats.createStandardStats(viewRouter, this.player.activeTamagotchi);
+        View enemyStats = drawStats(enemy);
         enemyStats.X = Pos.Right(playerStats);
 
         View mainMenue = drawMainMenue(viewRouter, this.player, enemy);
         View attacksMenue = drawAttackMenue();
-        attacksMenue.X = Pos.Right(mainMenue);
+        attacksMenue.X = 35;
         components = new() {
             TextBox.createConversationTextbox(viewRouter, "Ein wildes Tier ist Erschienen was willst du machen?"),
             new Ascii("Dev", "CoolestGuy.txt")
@@ -160,6 +160,47 @@ public class BattleView : WindowView
         return SelectBox.createStdSelectBox(router, buttons);
     }
 
+    public void getReward()
+    {
+    }
+    public void startAttackResponse()
+    {
+
+    }
+
+    public void resetBattleGround()
+    {
+        enemy = new Model.RandomTamagotchi(player.activeTamagotchi);
+        View playerStats = drawStats(this.player.activeTamagotchi);
+        View enemyStats = drawStats(enemy);
+        enemyStats.X = Pos.Right(playerStats);
+
+        View mainMenue = drawMainMenue(router, this.player, enemy);
+        View attacksMenue = drawAttackMenue();
+        attacksMenue.X = 35;
+        components = new() {
+            TextBox.createConversationTextbox(router, "Ein wildes Tier ist Erschienen was willst du machen?"),
+            new Ascii("Dev", "CoolestGuy.txt")
+            {
+                X = Pos.Center() - 30,
+                Y = Pos.Center(),
+                Height = Dim.Auto(),
+                Width = Dim.Auto(),
+            },
+            new Ascii("Dev", "CoolestGuy.txt")
+            {
+                X = Pos.Center() + 30,
+                Y = Pos.Center(),
+                Height = Dim.Auto(),
+                Width = Dim.Auto(),
+            },
+            playerStats,
+            enemyStats,
+            mainMenue,
+            attacksMenue
+        };
+    }
+
     public View drawAttackMenue()
     {
         List<Button> buttons = new();
@@ -178,7 +219,23 @@ public class BattleView : WindowView
             button.Accepted += (_, _) =>
             {
                 player.activeTamagotchi.attack(enemy, attack);
-                router.rerenderComponent(drawStats(enemy), 3);
+                View stats = new Stats(router, enemy)
+                {
+                    X = 35,
+                    Y = 0,
+                    Height = Dim.Auto(),
+                    Width = Dim.Auto()
+
+                };
+                router.rerenderComponent(stats, 4);
+                if (enemy.health <= 0)
+                {
+                    getReward();
+                    resetBattleGround();
+                    router.renderRoute("Tamagotchi");
+                }
+                startAttackResponse();
+
             };
             buttons.Add(button);
         }
