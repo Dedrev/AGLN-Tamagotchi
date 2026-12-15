@@ -41,7 +41,7 @@ public class ShopView : WindowView
 
     public static View drawStats(Window window, Player player)
     {
-        return Stats.createStandardStats(window, player);
+        return Stats.createStandardStats(window, player.activeTamagotchi);
     }
 
     public View drawInventory(View parent)

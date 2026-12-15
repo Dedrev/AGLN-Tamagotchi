@@ -9,7 +9,7 @@ namespace AGLN_Tamagotchi.Views.Components.Boxes;
 
 public class Stats : View
 {
-    public Stats(Window window, Player player)
+    public Stats(Window window, Model.Tamagotchi tamagotchi)
     {
 
         this.Border.LineStyle = LineStyle.Double;
@@ -20,17 +20,17 @@ public class Stats : View
             X = Pos.Center(),
             Y = 0,
             CanFocus = false,
-            Text = $"{player.activeTamagotchi.name} | Level: {player.activeTamagotchi.level}",
+            Text = $"{tamagotchi.name} | Level: {tamagotchi.level}",
         };
 
         Dictionary<string, string> values = new()
         {
-            ["Status"] = player.activeTamagotchi.passiveEffects.ToString(),
-            ["Leben"] = player.activeTamagotchi.health.ToString(),
-            ["Hunger"] = player.activeTamagotchi.hunger.ToString(),
-            ["Betrunkenheit"] = player.activeTamagotchi.drunkness.ToString(),
-            ["Muedigkeit"] = player.activeTamagotchi.sleepyness.ToString(),
-            ["Happiness"] = player.activeTamagotchi.happiness.ToString(),
+            ["Status"] = tamagotchi.passiveEffects.ToString(),
+            ["Leben"] = tamagotchi.health.ToString(),
+            ["Hunger"] = tamagotchi.hunger.ToString(),
+            ["Betrunkenheit"] = tamagotchi.drunkness.ToString(),
+            ["Muedigkeit"] = tamagotchi.sleepyness.ToString(),
+            ["Happiness"] = tamagotchi.happiness.ToString(),
         };
 
         string stringStats = "";
@@ -51,9 +51,9 @@ public class Stats : View
 
     }
 
-    public static Stats createStandardStats(Window window, Player player)
+    public static Stats createStandardStats(Window window, Model.Tamagotchi tamagotchi)
     {
-        return new(window, player)
+        return new(window, tamagotchi)
         {
             X = 2,
             Y = 0,

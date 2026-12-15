@@ -21,30 +21,32 @@ public class BattleView : WindowView
     public BattleView(ViewRouter viewRouter, Player player)
     {
         this.player = player;
-        this.enemy = new Model.RandomTamagotchi();
+        this.enemy = new Model.RandomTamagotchi(player.activeTamagotchi);
         this.router = viewRouter;
 
-        Model.Tamagotchi enemy = new PunPun();
+        View playerStats = drawStats(player.activeTamagotchi);
+        View enemyStats = Stats.createStandardStats(viewRouter, player.activeTamagotchi);
+        enemyStats.X = Pos.Right(playerStats);
 
-
-        components = new()
-        {
-            drawStats(),
+        components = new() {
+        playerStats,
             TextBox.createConversationTextbox(viewRouter, "Ein wildes Tier ist Erschienen was willst du machen?"),
             new Ascii("Dev", "CoolestGuy.txt")
             {
-                X = Pos.Center()-30,
+                X = Pos.Center() - 30,
                 Y = Pos.Center(),
                 Height = Dim.Auto(),
                 Width = Dim.Auto(),
             },
             new Ascii("Dev", "CoolestGuy.txt")
             {
-                X = Pos.Center()+30,
+                X = Pos.Center() + 30,
                 Y = Pos.Center(),
                 Height = Dim.Auto(),
                 Width = Dim.Auto(),
             },
+            enemyStats,
+            playerStats,
             drawMainMenue(viewRouter, player, enemy),
         };
 
@@ -88,9 +90,9 @@ public class BattleView : WindowView
         router.Add(item);
     }
 
-    public View drawStats()
+    public View drawStats(Model.Tamagotchi tamagotchi)
     {
-        return Stats.createStandardStats(router, player);
+        return Stats.createStandardStats(router, tamagotchi);
     }
 
     public View drawInventory(View parent)
@@ -113,7 +115,7 @@ public class BattleView : WindowView
             button.Accepted += (_, _) =>
             {
                 item.useItem(player);
-                router.rerenderComponent(drawStats(), 0);
+                router.rerenderComponent(drawStats(player.activeTamagotchi), 0);
             };
             buttons.Add(button);
         }
@@ -162,7 +164,7 @@ public class BattleView : WindowView
         sleepButton.Accepted += (_, _) =>
         {
             player.activeTamagotchi.sleep();
-            router.rerenderComponent(drawStats(), 0);
+            router.rerenderComponent(drawStats(player.activeTamagotchi), 0);
         };
 
         Button[] buttons = { attackButton, inventoryButton, sleepButton };
@@ -170,7 +172,7 @@ public class BattleView : WindowView
         return SelectBox.createStdSelectBox(router, buttons);
     }
 
-    public static View drawAttackMenue(Window window, Player player, Model.Tamagotchi enemy)
+    public View drawAttackMenue(Window window, Player player, Model.Tamagotchi enemy)
     {
         List<Button> buttons = new();
         foreach (Attack attack in player.activeTamagotchi.attacks)
@@ -187,14 +189,7 @@ public class BattleView : WindowView
             button.Accepted += (_, _) =>
             {
                 player.activeTamagotchi.attack(enemy, attack);
-                window.Add(new Label
-                {
-                    Title = player.activeTamagotchi.hunger.ToString(),
-                    X = 0,
-                    Y = Pos.Center(),
-                    Height = Dim.Auto(),
-                    Width = Dim.Auto()
-                });
+                router.rerenderComponent(drawStats(enemy))
             };
             buttons.Add(button);
         }

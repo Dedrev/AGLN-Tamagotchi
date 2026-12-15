@@ -18,6 +18,8 @@
    dotnet run
    ```
 
+# WICHTIG um es zu schliessen musst man ESC druecken
+
 ## 2. Klassenübersicht
 Das ist nur eine uebersicht bei der nur die wichtigsten sachen genannt werden.
 
@@ -46,5 +48,5 @@ Das ist nur eine uebersicht bei der nur die wichtigsten sachen genannt werden.
 
 | Teammitglied | Übernommene Aufgaben |
 | :--- | :--- |
-| **[Dein Name]** | Gemeinsame Projektplanung, Architektur, Implementierung der Spiellogik, Datenbankanbindung und Erweiterungen. |
-| **[Name Partner]** | Gemeinsame Projektplanung, Implementierung der Kernfunktionen, UI/Konsolenausgabe und Testing. |
+| **[Deniz]** | Gemeinsame Projektplanung, Architektur, Implementierung der Spiellogik, Datenbankanbindung und Erweiterungen. |
+| **[Simon]** | Gemeinsame Projektplanung |

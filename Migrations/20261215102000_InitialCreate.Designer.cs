@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AGLN_Tamagotchi.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261215073509_SecondCreate")]
-    partial class SecondCreate
+    [Migration("20261215102000_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -62,11 +62,17 @@ namespace AGLN_Tamagotchi.Migrations
                     b.Property<int?>("PlayerId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<float>("defense")
+                        .HasColumnType("REAL");
+
                     b.Property<float>("drunkness")
                         .HasColumnType("REAL");
 
                     b.Property<int>("elementType")
                         .HasColumnType("INTEGER");
+
+                    b.Property<float>("elementalDefense")
+                        .HasColumnType("REAL");
 
                     b.Property<float>("happiness")
                         .HasColumnType("REAL");
@@ -79,6 +85,9 @@ namespace AGLN_Tamagotchi.Migrations
 
                     b.Property<uint>("level")
                         .HasColumnType("INTEGER");
+
+                    b.Property<float>("luck")
+                        .HasColumnType("REAL");
 
                     b.Property<int>("passiveEffects")
                         .HasColumnType("INTEGER");
@@ -93,6 +102,12 @@ namespace AGLN_Tamagotchi.Migrations
                         .HasColumnType("REAL");
 
                     b.Property<float>("slothfull")
+                        .HasColumnType("REAL");
+
+                    b.Property<float>("speed")
+                        .HasColumnType("REAL");
+
+                    b.Property<float>("strength")
                         .HasColumnType("REAL");
 
                     b.HasKey("Id");

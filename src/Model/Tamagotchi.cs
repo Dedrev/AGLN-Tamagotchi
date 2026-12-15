@@ -17,11 +17,11 @@ public class Tamagotchi
     public uint level { get; set; } = 1;
 
     // BattleStats
-    float luck { get; set; } = 1;
-    float strength { get; set; } = 1;
-    float speed { get; set; } = 1;
-    float defense { get; set; } = 1;
-    float elementalDefense { get; set; } = 1;
+    public float luck { get; set; } = 1;
+    public float strength { get; set; } = 1;
+    public float speed { get; set; } = 1;
+    public float defense { get; set; } = 1;
+    public float elementalDefense { get; set; } = 1;
 
     // Emotional tendencies
     public float happiness { get; set; } = 100;
@@ -192,6 +192,13 @@ public class Tamagotchi
     {
         return new();
     }
+
+    public static ElementType getRandomType()
+    {
+        string[] names = Enum.GetNames<ElementType>();
+        int randInt = Random.Shared.Next(0, names.Length);
+        return Enum.Parse<ElementType>(names[randInt]);
+    }
 }
 
 public class PunPun : Tamagotchi
@@ -211,16 +218,24 @@ public class PunPun : Tamagotchi
 
 public class RandomTamagotchi : Tamagotchi
 {
-    public Random(Tamagotchi example = Tamagotchi.returnTamagotchi()
+    public RandomTamagotchi(Tamagotchi example)
     {
-        this.name = "PunPun";
-        this.hunger = 50;
-        this.attacks = new Attack[]{
-          new RandomAttack(),
-          new Attack(),
-          new Attack(),
-          new Attack(),
-        };
-    }
+        if (example == null)
+        {
+            this.strength += Random.Shared.NextSingle() * 2;
+            this.defense += Random.Shared.NextSingle() * 2;
+            this.speed += Random.Shared.NextSingle() * 2;
+            this.elementalDefense += Random.Shared.NextSingle() * 2;
+            this.luck += Random.Shared.NextSingle() * 2;
 
+            this.elementType = getRandomType();
+
+            this.attacks = new Attack[]{
+              Attack.getRandomAttack(),
+              Attack.getRandomAttack(),
+              Attack.getRandomAttack(),
+              Attack.getRandomAttack(),
+            };
+        }
+    }
 }

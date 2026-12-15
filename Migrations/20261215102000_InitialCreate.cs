@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+﻿using System;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -16,6 +17,7 @@ namespace AGLN_Tamagotchi.Migrations
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
+                    LastUpdatedAt = table.Column<DateTime>(type: "TEXT", nullable: false),
                     currentActive = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
@@ -52,6 +54,11 @@ namespace AGLN_Tamagotchi.Migrations
                     drunkness = table.Column<float>(type: "REAL", nullable: false),
                     sleepyness = table.Column<float>(type: "REAL", nullable: false),
                     level = table.Column<uint>(type: "INTEGER", nullable: false),
+                    luck = table.Column<float>(type: "REAL", nullable: false),
+                    strength = table.Column<float>(type: "REAL", nullable: false),
+                    speed = table.Column<float>(type: "REAL", nullable: false),
+                    defense = table.Column<float>(type: "REAL", nullable: false),
+                    elementalDefense = table.Column<float>(type: "REAL", nullable: false),
                     happiness = table.Column<float>(type: "REAL", nullable: false),
                     sadness = table.Column<float>(type: "REAL", nullable: false),
                     pridefull = table.Column<float>(type: "REAL", nullable: false),
