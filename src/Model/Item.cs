@@ -90,7 +90,7 @@ public class Gun : Item
 {
     public Gun()
     {
-        this.name = "Belt";
+        this.name = "Glock 17";
         this.itemType = ItemType.Accessory;
         this.cooldown = 0;
     }
