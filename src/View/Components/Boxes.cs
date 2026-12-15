@@ -4,6 +4,7 @@ using Terminal.Gui.ViewBase;
 using Terminal.Gui.Drawing;
 using Terminal.Gui.Input;
 using AGLN_Tamagotchi.Model;
+using AGLN_Tamagotchi.Controller;
 
 namespace AGLN_Tamagotchi.Views.Components.Boxes;
 
@@ -138,24 +139,27 @@ public class InventoryBox : View
 
 public class SelectBox : View
 {
-    public SelectBox(Window window, Button[] buttons, int margin = 2)
+    public SelectBox(ViewRouter router, Button[] buttons, int margin = 2)
     {
         this.Border.LineStyle = LineStyle.Double;
         this.Border.Thickness = new Thickness(2);
 
+        int lastPlace = 0;
+
         for (int i = 0; i < buttons.Length; i++)
         {
-            buttons[i].Y = i + i;
+            lastPlace = i + i;
+            buttons[i].Y = lastPlace;
             buttons[i].X = margin;
             this.Add(buttons[i]);
         }
     }
 
-    public static SelectBox createStdSelectBox(Window window, Button[] buttons, int margin = 2)
+    public static SelectBox createStdSelectBox(ViewRouter router, Button[] buttons, int margin = 2)
     {
-        return new(window, buttons, margin)
+        return new(router, buttons, margin)
         {
-            X = Pos.Left(window),
+            X = Pos.Left(router),
             Y = Pos.Center(),
             Width = Dim.Auto() + margin,
             Height = Dim.Auto(),

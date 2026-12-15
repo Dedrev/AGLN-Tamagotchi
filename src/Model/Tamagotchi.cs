@@ -32,7 +32,7 @@ public class Tamagotchi
     public Attack[] attacks = new Attack[4];
 
     public PassiveEffect passiveEffects { get; set; }
-    public ElementType elementType { get; set; }
+    public ElementType elementType { get; set; } = ElementType.Normal;
 
     // ngl pretty op
     void updatePassiveDamage()

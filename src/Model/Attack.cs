@@ -5,13 +5,13 @@ namespace AGLN_Tamagotchi.Model;
 
 public class Attack
 {
-    public string name = "Punch";
+    public string name { get; set; } = "Punch";
     // defines how often a Attack can be used
-    public int usage = 20;
+    public int usage { get; set; } = 20;
 
-    public ElementType elementType = ElementType.Normal;
+    public ElementType elementType { get; set; } = ElementType.Normal;
     // base damage
-    public float damage = 10;
+    public float damage { get; set; } = 10;
 
     public static Attack getRandomAttack()
     {

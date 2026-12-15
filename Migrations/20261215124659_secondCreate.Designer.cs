@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AGLN_Tamagotchi.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261215102000_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20261215124659_secondCreate")]
+    partial class secondCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
