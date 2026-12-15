@@ -1,6 +1,7 @@
 using System.Numerics;
 using AGLN_Tamagotchi.State;
 using AGLN_Tamagotchi.Tools;
+using AGLN_Tamagotchi.Views.Components;
 
 namespace AGLN_Tamagotchi.Model;
 
@@ -33,6 +34,8 @@ public class Tamagotchi
 
     public PassiveEffect passiveEffects { get; set; }
     public ElementType elementType { get; set; } = ElementType.Normal;
+
+    public string asciiArt { get; set; } = Ascii.getAscii("Dev", "CoolestGuy.txt");
 
     // ngl pretty op
     void updatePassiveDamage()
@@ -212,7 +215,7 @@ public class PunPun : Tamagotchi
 
 public class RandomTamagotchi : Tamagotchi
 {
-    public RandomTamagotchi(Tamagotchi example)
+    public RandomTamagotchi(Tamagotchi? example)
     {
         if (example == null)
         {
@@ -223,6 +226,8 @@ public class RandomTamagotchi : Tamagotchi
             this.speed += Random.Shared.NextSingle() * 2;
             this.elementalDefense += Random.Shared.NextSingle() * 2;
             this.luck += Random.Shared.NextSingle() * 2;
+
+            this.asciiArt = Ascii.getRandomAscii();
 
             this.elementType = RandomNames.getRandomType();
 
@@ -241,6 +246,8 @@ public class RandomTamagotchi : Tamagotchi
         this.speed = example.speed + Random.Shared.NextSingle() * 2;
         this.elementalDefense = example.elementalDefense + Random.Shared.NextSingle() * 2;
         this.luck = example.luck + Random.Shared.NextSingle() * 2;
+
+        this.asciiArt = Ascii.getRandomAscii();
 
         this.elementType = RandomNames.getRandomType();
 

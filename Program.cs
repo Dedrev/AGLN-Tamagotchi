@@ -55,7 +55,7 @@ internal class Program
         {
             items = new List<Item> { new AnimeFigure(), new Belt(), new Crack(), new Alcohol(), new Gun() },
             tamagotchis = new(){
-                  new RandomTamagotchi(new PunPun())
+                  new RandomTamagotchi(null)
                 }
         };
 

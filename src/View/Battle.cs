@@ -33,15 +33,17 @@ public class BattleView : WindowView
         attacksMenue.X = 35;
         components = new() {
             TextBox.createConversationTextbox(viewRouter, "Ein wildes Tier ist Erschienen was willst du machen?"),
-            new Ascii("Dev", "CoolestGuy.txt")
+            new Label()
             {
+              Text=player.activeTamagotchi.asciiArt,
                 X = Pos.Center() - 30,
                 Y = Pos.Center(),
                 Height = Dim.Auto(),
                 Width = Dim.Auto(),
             },
-            new Ascii("Dev", "CoolestGuy.txt")
+            new Label()
             {
+              Text=enemy.asciiArt,
                 X = Pos.Center() + 30,
                 Y = Pos.Center(),
                 Height = Dim.Auto(),
@@ -67,6 +69,43 @@ public class BattleView : WindowView
         }
         return true;
     }
+    override
+    public void refresh()
+    {
+        this.RemoveAll();
+        View playerStats = drawStats(this.player.activeTamagotchi);
+        View enemyStats = drawStats(enemy);
+        enemyStats.X = Pos.Right(playerStats);
+
+        View mainMenue = drawMainMenue(router, this.player, enemy);
+        View attacksMenue = drawAttackMenue();
+        attacksMenue.X = 35;
+        components = new() {
+            TextBox.createConversationTextbox(router, "Ein wildes Tier ist Erschienen was willst du machen?"),
+            new Label()
+            {
+              Text=player.activeTamagotchi.asciiArt,
+                X = Pos.Center() - 30,
+                Y = Pos.Center(),
+                Height = Dim.Auto(),
+                Width = Dim.Auto(),
+            },
+            new Label()
+            {
+              Text=enemy.asciiArt,
+                X = Pos.Center() + 30,
+                Y = Pos.Center(),
+                Height = Dim.Auto(),
+                Width = Dim.Auto(),
+            },
+            playerStats,
+            enemyStats,
+            mainMenue,
+            attacksMenue
+        };
+        foreach (View component in components)
+            this.Add(component);
+    }
 
     public void initiateDeathResponse()
     {
@@ -74,7 +113,7 @@ public class BattleView : WindowView
         router.rerenderComponent(TextBox.createConversationTextbox(router, "Was zum Fick???\n Warum holst du ein Totes Tier mit zum Kampf.\nVergiss es ich keampfe nich gegen so einen Soziopathen.\n(Wiederbelebungsmittel wurde fallengelassen)"), 1);
         Button item = new()
         {
-            Text = new Ascii("Items", "Pie").Text,
+            Text = Ascii.getAscii("Items", "Pie"),
             X = Pos.Center(),
             Y = Pos.Center(),
             Height = Dim.Auto(),
@@ -196,15 +235,17 @@ public class BattleView : WindowView
         attacksMenue.X = 35;
         components = new() {
             TextBox.createConversationTextbox(router, "Ein wildes Tier ist Erschienen was willst du machen?"),
-            new Ascii("Dev", "CoolestGuy.txt")
+            new Label()
             {
+              Text=player.activeTamagotchi.asciiArt,
                 X = Pos.Center() - 30,
                 Y = Pos.Center(),
                 Height = Dim.Auto(),
                 Width = Dim.Auto(),
             },
-            new Ascii("Dev", "CoolestGuy.txt")
+            new Label()
             {
+              Text=enemy.asciiArt,
                 X = Pos.Center() + 30,
                 Y = Pos.Center(),
                 Height = Dim.Auto(),

@@ -19,8 +19,8 @@ public class Item
 
     public void useItem(Player player)
     {
-        if (count <= 0)
-            return;
+        // if (count <= 0)
+        //     return;
 
         effect(player);
         // if ((itemType & ItemType.Consumable) > 0)
@@ -98,7 +98,7 @@ public class Gun : Item
     override
     protected void effect(Player player)
     {
-        player.activeTamagotchi = new RandomTamagotchi(player.activeTamagotchi);
+        player.activeTamagotchi = new RandomTamagotchi(null);
     }
 }
 

@@ -1,11 +1,21 @@
 using Terminal.Gui.Views;
+using System.ComponentModel.DataAnnotations.Schema;
+using Terminal.Gui.App;
+
 namespace AGLN_Tamagotchi.Views.Components;
 
-public class Ascii : Label
+public class Ascii
 {
-    public Ascii(string type, string name)
+    public static string getAscii(string type, string name)
     {
         string artPath = Path.Combine(AppContext.BaseDirectory, "src", "Assets", type, name);
-        this.Text = File.ReadAllText(artPath);
+        return File.ReadAllText(artPath);
+    }
+
+    public static string getRandomAscii()
+    {
+        string artPath = Path.Combine(AppContext.BaseDirectory, "src", "Assets", "Tamagotchi");
+        string[] artFiles = Directory.GetFiles(artPath);
+        return getAscii("Tamagotchi", artFiles[Random.Shared.Next(0, artFiles.Length - 1)]);
     }
 }

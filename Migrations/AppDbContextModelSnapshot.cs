@@ -108,6 +108,10 @@ namespace AGLN_Tamagotchi.Migrations
                     b.Property<int?>("PlayerId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("asciiArt")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<float>("defense")
                         .HasColumnType("REAL");
 

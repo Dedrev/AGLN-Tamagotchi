@@ -26,8 +26,9 @@ public class TamagotchiView : WindowView
             drawStats(viewRouter, player),
             new TextBox(viewRouter, ""),
             drawMainMenue(),
-            new Ascii("Dev", "CoolestGuy.txt")
+            new Label
             {
+              Text =player.activeTamagotchi.asciiArt,
                 X = Pos.Center(),
                 Y = Pos.Center(),
                 Height = Dim.Auto(),
@@ -35,6 +36,28 @@ public class TamagotchiView : WindowView
             },
         };
 
+        foreach (View component in components)
+            this.Add(component);
+    }
+
+    override
+    public void refresh()
+    {
+        this.RemoveAll();
+        components = new()
+        {
+            drawStats(router, player),
+            new TextBox(router, ""),
+            drawMainMenue(),
+            new Label
+            {
+              Text =player.activeTamagotchi.asciiArt,
+                X = Pos.Center(),
+                Y = Pos.Center(),
+                Height = Dim.Auto(),
+                Width = Dim.Auto(),
+            },
+        };
         foreach (View component in components)
             this.Add(component);
     }

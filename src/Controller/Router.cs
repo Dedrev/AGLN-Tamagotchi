@@ -20,6 +20,7 @@ public class ViewRouter : Render
     {
         this.current = route;
         this.renderWindowView(windows[route]);
+        this.refreshCurrentView();
     }
 
     public WindowView? getCurrentView()
@@ -32,6 +33,11 @@ public class ViewRouter : Render
         this.Remove(getCurrentView().components[index]);
         this.Add(component);
         getCurrentView().components[index] = component;
+    }
+
+    public void refreshCurrentView()
+    {
+        getCurrentView().refresh();
     }
 
     public void savePlayerData(Player player)
