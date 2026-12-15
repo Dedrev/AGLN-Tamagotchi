@@ -16,18 +16,21 @@ public class BattleView : WindowView
 
     public ViewRouter router;
 
+    public Model.Tamagotchi enemy;
+
     public BattleView(ViewRouter viewRouter, Player player)
     {
         this.player = player;
+        this.enemy = new Model.RandomTamagotchi();
         this.router = viewRouter;
 
         Model.Tamagotchi enemy = new PunPun();
 
+
         components = new()
         {
             drawStats(),
-            TextBox.createConversationTextbox(viewRouter, ""),
-            drawMainMenue(viewRouter, player, enemy),
+            TextBox.createConversationTextbox(viewRouter, "Ein wildes Tier ist Erschienen was willst du machen?"),
             new Ascii("Dev", "CoolestGuy.txt")
             {
                 X = Pos.Center()-30,
@@ -42,6 +45,7 @@ public class BattleView : WindowView
                 Height = Dim.Auto(),
                 Width = Dim.Auto(),
             },
+            drawMainMenue(viewRouter, player, enemy),
         };
 
         foreach (View component in components)

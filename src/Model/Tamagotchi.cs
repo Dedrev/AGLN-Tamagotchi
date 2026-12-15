@@ -183,9 +183,14 @@ public class Tamagotchi
 
     public void applyNegligence(int days)
     {
-        this.hunger = days * 6;
-        this.health = days * 1;
-        this.happiness = days * 8;
+        this.hunger -= days * 6;
+        this.health -= days * 1;
+        this.happiness -= days * 8;
+    }
+
+    public static Tamagotchi returnTamagotchi()
+    {
+        return new();
     }
 }
 
@@ -202,4 +207,20 @@ public class PunPun : Tamagotchi
           new Attack(),
         };
     }
+}
+
+public class RandomTamagotchi : Tamagotchi
+{
+    public Random(Tamagotchi example = Tamagotchi.returnTamagotchi()
+    {
+        this.name = "PunPun";
+        this.hunger = 50;
+        this.attacks = new Attack[]{
+          new RandomAttack(),
+          new Attack(),
+          new Attack(),
+          new Attack(),
+        };
+    }
+
 }
