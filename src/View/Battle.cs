@@ -142,20 +142,20 @@ public class BattleView : WindowView
             View invent = drawInventory(inventoryButton);
             router.Add(invent);
         };
-        Button fleeButton = new()
+        Button sleepButton = new()
         {
-            Title = "",
+            Title = "Schlafen",
             X = Pos.Center(),
             Y = Pos.Center(),
             Height = Dim.Auto(),
             Width = Dim.Auto()
         };
-        fleeButton.Accepted += (_, _) =>
+        sleepButton.Accepted += (_, _) =>
         {
             player.activeTamagotchi.sleep();
         };
 
-        Button[] buttons = { inventoryButton, fleeButton };
+        Button[] buttons = { inventoryButton, sleepButton };
 
         return SelectBox.createStdSelectBox(router, buttons);
     }
@@ -166,7 +166,6 @@ public class BattleView : WindowView
         foreach (Attack attack in this.player.activeTamagotchi.attacks)
         {
 
-            File.AppendAllText("another.log", attack.name);
             Button button = new()
             {
                 Title = attack.name + $" ({attack.elementType.ToString()})" ?? "Void",

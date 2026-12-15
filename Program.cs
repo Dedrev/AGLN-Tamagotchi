@@ -47,7 +47,7 @@ internal class Program
 
     private static Player initSave(AppDbContext db)
     {
-        Player? player = db.Players.Include(p => p.tamagotchis).Include(p => p.items).FirstOrDefault();
+        Player? player = db.Players.Include(p => p.tamagotchis).ThenInclude(p => p.attacks).Include(p => p.items).FirstOrDefault();
         if (player != null)
             return player;
 
