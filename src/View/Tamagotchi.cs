@@ -110,7 +110,6 @@ public class TamagotchiView : WindowView
         };
         inventoryButton.Accepted += (_, _) =>
         {
-            inventoryButton.Enabled = false;
             View invent = drawInventory(inventoryButton);
             router.savePlayerData(player);
             router.Add(invent);

@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AGLN_Tamagotchi.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261215134251_maximusCreatus")]
-    partial class maximusCreatus
+    [Migration("20261215162150_cletusMaximus")]
+    partial class cletusMaximus
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -57,6 +57,26 @@ namespace AGLN_Tamagotchi.Migrations
 
                     b.Property<int?>("PlayerId")
                         .HasColumnType("INTEGER");
+
+                    b.Property<uint>("buffTime")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<uint>("cooldown")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<uint>("count")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("itemType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -117,6 +137,10 @@ namespace AGLN_Tamagotchi.Migrations
 
                     b.Property<float>("luck")
                         .HasColumnType("REAL");
+
+                    b.Property<string>("name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("passiveEffects")
                         .HasColumnType("INTEGER");

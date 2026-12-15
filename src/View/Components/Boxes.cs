@@ -32,23 +32,26 @@ public class Stats : View
             ["Betrunkenheit"] = tamagotchi.drunkness.ToString(),
             ["Muedigkeit"] = tamagotchi.sleepyness.ToString(),
             ["Happiness"] = tamagotchi.happiness.ToString(),
+            ["ElemenType"] = tamagotchi.elementType.ToString(),
+            ["Stearke"] = tamagotchi.strength.ToString(),
+            ["Verteidigung"] = tamagotchi.defense.ToString(),
+            ["Glueck"] = tamagotchi.luck.ToString(),
         };
 
-        string stringStats = "";
-
+        int i = 0;
         foreach (string label in values.Keys)
         {
-            stringStats += $"{label}: {values[label]}\n";
+            this.Add(new Label()
+            {
+                Text = $"{label}: {values[label]}",
+                X = 0,
+                Y = i + 1,
+                CanFocus = false,
+            });
+            i++;
         }
 
-        Label Stats = new()
-        {
-            X = Pos.Left(this),
-            Y = 2,
-            CanFocus = false,
-            Text = stringStats
-        };
-        this.Add(title, Stats);
+        this.Add(title);
     }
 
     public static Stats createStandardStats(Window window, Model.Tamagotchi tamagotchi)

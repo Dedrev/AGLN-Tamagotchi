@@ -55,6 +55,26 @@ namespace AGLN_Tamagotchi.Migrations
                     b.Property<int?>("PlayerId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<uint>("buffTime")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<uint>("cooldown")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<uint>("count")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("itemType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
                     b.HasIndex("PlayerId");

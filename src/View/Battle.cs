@@ -162,10 +162,26 @@ public class BattleView : WindowView
 
     public void getReward()
     {
+        player.activeTamagotchi.level += 1;
     }
     public void startAttackResponse()
     {
+        int randAttack = Random.Shared.Next(0, 4);
+        enemy.attack(player.activeTamagotchi, enemy.attacks[randAttack]);
+        View stats = new Stats(router, player.activeTamagotchi)
+        {
+            X = 0,
+            Y = 0,
+            Height = Dim.Auto(),
+            Width = Dim.Auto()
 
+        };
+        router.rerenderComponent(stats, 3);
+        if (player.activeTamagotchi.health < 0)
+        {
+            resetBattleGround();
+            router.renderRoute("Tamagotchi");
+        }
     }
 
     public void resetBattleGround()

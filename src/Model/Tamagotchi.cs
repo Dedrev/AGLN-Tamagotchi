@@ -148,7 +148,7 @@ public class Tamagotchi
         float critChance = (Random.Shared.NextSingle() > (0.03 * this.luck)) ? 1f : 0f;
         float critDamage = critChance * attack.damage * 0.4f;
         float relDamage = attack.damage * TypeChart.ElementEffectivness(attack.elementType, this.elementType) + critDamage;
-        this.health -= relDamage;
+        this.health -= relDamage / (this.level * this.defense * 0.9f);
         this.happiness -= 0.01f * relDamage;
         this.sleepyness += 0.03f * relDamage;
         return critChance == 0f ? ActionSuccess.CriticalSuccess : ActionSuccess.Success;
@@ -159,7 +159,8 @@ public class Tamagotchi
 
         this.sleepyness += 3;
 
-        float synergy = (float)(elementType & attack.elementType) * 1.5f;
+        float synergy = (float)(elementType & attack.elementType) * 1.2f;
+        float statDamage = (float)(this.strength * this.level) * 0.7f;
         Attack tmpAttack = attack;
 
         PassiveEffect selfHurting = passiveEffects & (PassiveEffect.Confused | PassiveEffect.High);

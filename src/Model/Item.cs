@@ -5,12 +5,12 @@ namespace AGLN_Tamagotchi.Model;
 public class Item
 {
     public int Id { get; set; }
-    public string name = "ERROR";
-    public string description = "ERROR";
-    public ItemType itemType;
-    public uint cooldown;
-    public uint buffTime;
-    public uint count;
+    public string name { get; set; } = "ERROR";
+    public string description { get; set; } = "ERROR";
+    public ItemType itemType { get; set; } = ItemType.Consumable;
+    public uint cooldown { get; set; } = 1;
+    public uint buffTime { get; set; } = 1;
+    public uint count { get; set; } = 1;
 
     protected virtual void effect(Player player)
     {
@@ -23,10 +23,10 @@ public class Item
             return;
 
         effect(player);
-        if ((itemType & ItemType.Consumable) > 0)
-        {
-            count--;
-        }
+        // if ((itemType & ItemType.Consumable) > 0)
+        // {
+        //     count--;
+        // }
     }
 }
 
@@ -86,6 +86,22 @@ public class Belt : Item
     }
 }
 
+public class Gun : Item
+{
+    public Gun()
+    {
+        this.name = "Belt";
+        this.itemType = ItemType.Accessory;
+        this.cooldown = 0;
+    }
+
+    override
+    protected void effect(Player player)
+    {
+        player.activeTamagotchi = new RandomTamagotchi(player.activeTamagotchi);
+    }
+}
+
 public class AnimeFigure : Item
 {
     public AnimeFigure()
@@ -128,6 +144,12 @@ public class Alcohol : Item
         this.name = "Alkohol";
         this.itemType = ItemType.Consumable | ItemType.Fight;
         this.cooldown = 3;
+    }
+
+    override
+    protected void effect(Player player)
+    {
+        player.activeTamagotchi.drunkness += 10;
     }
 }
 

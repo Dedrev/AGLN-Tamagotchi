@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace AGLN_Tamagotchi.Migrations
 {
     /// <inheritdoc />
-    public partial class secondCreate : Migration
+    public partial class cletusMaximus : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -31,6 +31,12 @@ namespace AGLN_Tamagotchi.Migrations
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
+                    name = table.Column<string>(type: "TEXT", nullable: false),
+                    description = table.Column<string>(type: "TEXT", nullable: false),
+                    itemType = table.Column<int>(type: "INTEGER", nullable: false),
+                    cooldown = table.Column<uint>(type: "INTEGER", nullable: false),
+                    buffTime = table.Column<uint>(type: "INTEGER", nullable: false),
+                    count = table.Column<uint>(type: "INTEGER", nullable: false),
                     PlayerId = table.Column<int>(type: "INTEGER", nullable: true)
                 },
                 constraints: table =>
@@ -49,6 +55,7 @@ namespace AGLN_Tamagotchi.Migrations
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
+                    name = table.Column<string>(type: "TEXT", nullable: false),
                     hunger = table.Column<float>(type: "REAL", nullable: false),
                     health = table.Column<float>(type: "REAL", nullable: false),
                     drunkness = table.Column<float>(type: "REAL", nullable: false),
@@ -77,6 +84,33 @@ namespace AGLN_Tamagotchi.Migrations
                         principalColumn: "Id");
                 });
 
+            migrationBuilder.CreateTable(
+                name: "Attack",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    name = table.Column<string>(type: "TEXT", nullable: false),
+                    usage = table.Column<int>(type: "INTEGER", nullable: false),
+                    elementType = table.Column<int>(type: "INTEGER", nullable: false),
+                    damage = table.Column<float>(type: "REAL", nullable: false),
+                    TamagotchiId = table.Column<int>(type: "INTEGER", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Attack", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Attack_Tamagotchi_TamagotchiId",
+                        column: x => x.TamagotchiId,
+                        principalTable: "Tamagotchi",
+                        principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Attack_TamagotchiId",
+                table: "Attack",
+                column: "TamagotchiId");
+
             migrationBuilder.CreateIndex(
                 name: "IX_Item_PlayerId",
                 table: "Item",
@@ -91,6 +125,9 @@ namespace AGLN_Tamagotchi.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropTable(
+                name: "Attack");
+
             migrationBuilder.DropTable(
                 name: "Item");
 

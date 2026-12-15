@@ -53,7 +53,7 @@ internal class Program
 
         player = new()
         {
-            items = new List<Item> { },
+            items = new List<Item> { new AnimeFigure(), new Belt(), new Crack(), new Alcohol() },
             tamagotchis = new(){
                   new PunPun()
                 }
